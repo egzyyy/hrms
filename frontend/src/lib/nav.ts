@@ -24,6 +24,7 @@ const NAV: Record<Role, NavItem[]> = {
     { label: "My Leave", path: "/leave", icon: "calendar" },
     { label: "My Attendance", path: "/attendance", icon: "clock" },
     { label: "My Payslips", path: "/payslips", icon: "wallet" },
+    { label: "My Onboarding", path: "/onboarding", icon: "clipboard-check" },
     { label: "My Reviews", path: "/reviews", icon: "star" },
   ],
 };
