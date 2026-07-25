@@ -263,6 +263,37 @@ export function createMockApi(): ApiClient {
         return delay({ ...p });
       },
     },
+
+    notifications: {
+      list: (role, employeeId) => {
+        const out: { id: string; text: string; when: string; unread: boolean }[] = [];
+        if (role === "admin") {
+          const pending = db.leaveRequests.filter((r) => r.status === "Pending").length;
+          const onboarding = new Set(db.onboardingTasks.filter((t) => !t.done).map((t) => t.employeeId)).size;
+          if (pending) out.push({ id: "n-a1", text: `${pending} leave request(s) awaiting review`, when: "just now", unread: true });
+          if (onboarding) out.push({ id: "n-a2", text: `${onboarding} new hire(s) still onboarding`, when: "1h ago", unread: true });
+          out.push({ id: "n-a3", text: "Payroll for 2026-07 is ready to run", when: "Today", unread: false });
+        } else if (role === "manager") {
+          const myPending = db.leaveRequests.filter((r) => r.approverId === employeeId && r.status === "Pending").length;
+          const reports = db.employees.filter((e) => e.managerId === employeeId);
+          const noReview = reports.filter((e) => !db.reviews.some((r) => r.employeeId === e.id)).length;
+          if (myPending) out.push({ id: "n-m1", text: `${myPending} leave request(s) from your team`, when: "just now", unread: true });
+          if (noReview) out.push({ id: "n-m2", text: `Reviews due for ${noReview} direct report(s)`, when: "2h ago", unread: true });
+        } else {
+          for (const r of db.leaveRequests.filter((r) => r.employeeId === employeeId && r.status !== "Pending").slice(0, 3)) {
+            out.push({ id: `n-e-${r.id}`, text: `Your ${r.type} leave was ${r.status.toLowerCase()}`, when: "recently", unread: r.status === "Approved" || r.status === "Rejected" });
+          }
+          if (db.reviews.some((r) => r.employeeId === employeeId && r.status === "Submitted")) {
+            out.push({ id: "n-e-rev", text: "You have a performance review to acknowledge", when: "1d ago", unread: true });
+          }
+        }
+        return delay(out);
+      },
+    },
+
+    messages: {
+      list: () => delay(db.messages.map((m) => ({ ...m }))),
+    },
   };
 }
 
