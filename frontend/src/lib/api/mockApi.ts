@@ -15,12 +15,12 @@ export function createMockApi(): ApiClient {
       },
     },
     employees: {
-      list: () => delay([...db.employees]),
+      list: () => delay(db.employees.map((e) => ({ ...e }))),
     },
     leave: {
       listForApprover: (approverId) =>
-        delay(db.leaveRequests.filter((r) => r.approverId === approverId)),
-      approve: (id) => {
+        delay(db.leaveRequests.filter((r) => r.approverId === approverId).map((r) => ({ ...r }))),
+      approve: async (id) => {
         const req = db.leaveRequests.find((r) => r.id === id);
         if (!req) throw new Error("Not found");
         req.status = "Approved";

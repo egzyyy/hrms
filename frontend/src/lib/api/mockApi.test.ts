@@ -22,4 +22,8 @@ describe("mockApi", () => {
     const after = (await api.leave.listForApprover("e2")).find((r) => r.id === pending.id)!;
     expect(after.status).toBe("Approved");
   });
+
+  it("rejects approving a non-existent request", async () => {
+    await expect(api.leave.approve("does-not-exist")).rejects.toThrow();
+  });
 });
