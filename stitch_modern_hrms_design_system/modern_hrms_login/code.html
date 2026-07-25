@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Nexus HR - Sign In</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style data-purpose="typography">
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          },
+          borderRadius: {
+            '4xl': '24px',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-400 min-h-screen flex items-center justify-center p-4 lg:p-8">
+<!-- BEGIN: Main Container -->
+<main class="w-full max-w-[1200px] bg-slate-50 rounded-4xl shadow-2xl overflow-hidden flex flex-col lg:flex-row min-h-[800px]">
+<!-- BEGIN: Left Section (Form) -->
+<div class="w-full lg:w-[45%] p-8 lg:p-12 xl:p-16 flex flex-col justify-between">
+<!-- Top Section: Logo & Form -->
+<div>
+<!-- Logo -->
+<div class="flex items-center gap-3 mb-12">
+<div class="w-10 h-10 bg-brand-800 rounded-full flex items-center justify-center text-white font-bold text-xl relative overflow-hidden">
+<span class="relative z-10">N</span>
+<div class="absolute inset-0 bg-gradient-to-tr from-brand-600 to-transparent opacity-50 rounded-full"></div>
+<!-- Simple SVG Logo representation -->
+<svg class="absolute inset-0 w-full h-full text-brand-400 opacity-30" fill="currentColor" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="40"></circle>
+</svg>
+</div>
+<span class="text-2xl font-bold text-slate-900 tracking-tight">Nexus HR</span>
+</div>
+<!-- Heading -->
+<h1 class="text-3xl lg:text-4xl font-bold text-slate-900 mb-8">Sign in to Nexus HR</h1>
+<!-- Form -->
+<form class="space-y-6">
+<div>
+<label class="block text-sm font-medium text-slate-700 mb-2" for="email">Email Address</label>
+<input class="w-full px-4 py-3 rounded-full border-slate-200 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors shadow-sm text-slate-900 placeholder-slate-400" id="email" name="email" placeholder="name@company.com" required="" type="email">
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 mb-2" for="password">Password</label>
+<input class="w-full px-4 py-3 rounded-full border-slate-200 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors shadow-sm text-slate-900 placeholder-slate-400" id="password" name="password" placeholder="••••••••" required="" type="password">
+</div>
+<button class="w-full bg-brand-700 hover:bg-brand-800 text-white font-semibold py-3 px-4 rounded-full transition-colors duration-200 shadow-md" type="submit">
+            Sign in
+          </button>
+</form>
+<!-- Social Login -->
+<div class="mt-8 flex flex-col sm:flex-row gap-4">
+
+
+</div>
+</div>
+<!-- Bottom Section: Demo Accounts -->
+<div class="mt-12 text-sm text-slate-600">
+<h3 class="font-semibold text-slate-800 mb-2">Demo accounts</h3>
+<ul class="space-y-1">
+<li class=""><span class="text-slate-500">Admin:</span> admin@hrms.com</li>
+<li class=""><span class="text-slate-500">Manager:</span> manager@hrms.com</li>
+<li class=""><span class="text-slate-500">Employee:</span> employee@hrms.com</li>
+</ul>
+</div>
+</div>
+<!-- END: Left Section (Form) -->
+<!-- BEGIN: Right Section (Image & UI Fragments) -->
+<div class="hidden lg:block lg:w-[55%] relative p-4 pl-0">
+<div class="w-full h-full relative rounded-3xl overflow-hidden shadow-inner">
+<!-- Main Background Image -->
+<img alt="Modern office environment with team collaborating" class="w-full h-full object-cover object-right" src="https://lh3.googleusercontent.com/aida/AP1WRLuznls2qTvXLsMCjFjvzRyKcHHaDzJby_Fao6t_WRw-RRmFS6pLnXx_X4N_1W0Mzjc4WLE8rOlPXdQlIiwbWtVol5JgIRx1t_HYu96S8ErgQZeTZozyp-g8Qs2JWuc9IBjh7PVMbVEiaRL4ZpfQisoZVLNIgkPJ5jqSAnCi2rYHz4Tk7JyfWrS_pp5H0e8KTNijEYhWYKaftBpRU5I3OdQRFop5dobxZ1uS3nnY8BomGEM_ptd_14SmFG8">
+<!-- Overlay Gradient for better contrast of floating elements (optional, based on image) -->
+<div class="absolute inset-0 bg-gradient-to-l from-transparent to-slate-900/10"></div>
+<!-- Floating UI: Calendar -->
+<div class="absolute top-12 left-8 bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-xl w-72 animate-[bounce_4s_infinite_alternate]">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-semibold text-slate-800">Calendar</h4>
+<div class="flex gap-1 text-slate-400">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+<!-- Simple Calendar Grid representation -->
+<div class="grid grid-cols-7 gap-1 text-center text-xs mb-2 text-slate-500">
+<div class="">S</div><div class="">M</div><div class="">T</div><div class="">W</div><div class="">T</div><div class="">F</div><div class="">S</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center text-sm font-medium">
+<div class="text-slate-400">28</div><div class="text-slate-400">29</div><div class="">1</div><div class="">2</div><div class="">3</div><div class="">4</div><div class="">5</div>
+<div class="">6</div><div class="">7</div><div class="bg-brand-600 text-white rounded-full w-6 h-6 flex items-center justify-center mx-auto shadow-md">8</div><div class="">9</div><div class="">10</div><div class="">11</div><div class="">12</div>
+</div>
+</div>
+<!-- Floating UI: Task List -->
+<div class="absolute bottom-24 left-32 bg-white/95 backdrop-blur-sm rounded-2xl p-5 shadow-xl w-64 animate-[bounce_5s_infinite_alternate-reverse]">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-semibold text-slate-800">Task list</h4>
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<div class="mt-0.5 w-4 h-4 rounded-full bg-brand-500 flex items-center justify-center flex-shrink-0">
+<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-700 line-through">Working with team</p>
+<p class="text-xs text-slate-400">12 min - 1:30pm</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<div class="mt-0.5 w-4 h-4 rounded-full border border-slate-300 flex-shrink-0"></div>
+<div>
+<p class="text-sm font-medium text-slate-700">Task complete</p>
+<p class="text-xs text-slate-400">12 min - 1:30pm</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Floating UI: Notifications -->
+<div class="absolute top-32 right-8 space-y-3 animate-[pulse_4s_infinite]">
+<!-- Notification 1 -->
+<div class="bg-white/95 backdrop-blur-sm rounded-full py-2 px-3 flex items-center gap-3 shadow-lg max-w-[220px]">
+<img alt="Avatar" class="w-6 h-6 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt0DWuab5F0ahpyWzWmxYfHv8tOgSOUek0ZFwxYa0J3idbPtPFMrzLhhZwQTqtOQvCHRk5QDPFtKWrmpTVemkEH0A4hQ3OHuGRyyUp6IsBgBMlAGi3XclqZ-fEdwsHJRFyAc-yB7UCkRTCMx82PKIh_as5KwcH3ooJ2ShVa01dgDaOOF5OzeQEkFqu-XPG2T_G_nOwPJkmsuSi3FWV97Lft-c2rxbkwSuJERLbpV6QeCUSMSU1j5dJl3wyfI5vxUKNdqGx2Jjlk40">
+<p class="text-xs font-medium text-slate-700 truncate"><span class="font-bold">Notification</span> message...</p>
+</div>
+<!-- Notification 2 -->
+<div class="bg-brand-100/90 backdrop-blur-sm rounded-full py-2 px-3 flex items-center gap-3 shadow-lg max-w-[220px] ml-4">
+<div class="w-6 h-6 rounded-full bg-brand-500 flex items-center justify-center text-white flex-shrink-0">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<p class="text-xs font-medium text-brand-900 truncate"><span class="font-bold">System</span> update...</p>
+</div>
+</div>
+</div>
+</div>
+<!-- END: Right Section (Image & UI Fragments) -->
+</main>
+<!-- END: Main Container -->
+
+
+</body></html>

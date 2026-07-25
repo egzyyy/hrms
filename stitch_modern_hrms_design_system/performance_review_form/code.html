@@ -1,0 +1,342 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>New Performance Review — Daniel Wong</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f7f9fb",
+                        "on-primary-container": "#dad7ff",
+                        "inverse-primary": "#c3c0ff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-secondary": "#ffffff",
+                        "danger-text": "#DC2626",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#777587",
+                        "surface-container-highest": "#e0e3e5",
+                        "info-bg": "#DBEAFE",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#4d44e3",
+                        "secondary": "#505f76",
+                        "warning-text": "#D97706",
+                        "danger-bg": "#FEE2E2",
+                        "outline-variant": "#c7c4d8",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed-variant": "#41474e",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#d3e4fe",
+                        "success-bg": "#DCFCE7",
+                        "surface": "#ffffff", /* Adjusted to pure white for cards as per guidance */
+                        "on-primary": "#ffffff",
+                        "warning-bg": "#FEF3C7",
+                        "tertiary-container": "#5a6168",
+                        "secondary-container": "#d0e1fb",
+                        "text-primary": "#0F172A",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "success-text": "#16A34A",
+                        "primary-container": "#4f46e5",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-tertiary-fixed": "#161c22",
+                        "background": "#f7f9fb",
+                        "tertiary-fixed-dim": "#c1c7cf",
+                        "tertiary-fixed": "#dde3eb",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary": "#434950",
+                        "on-surface": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#464555",
+                        "surface-container": "#eceef0",
+                        "info-text": "#2563EB",
+                        "on-tertiary-container": "#d6dce4",
+                        "on-background": "#191c1e",
+                        "primary-fixed": "#e2dfff",
+                        "on-error-container": "#93000a",
+                        "primary": "#3525cd",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "grid-unit": "8px",
+                        "card-gap": "24px",
+                        "topbar-height": "64px",
+                        "gutter": "24px",
+                        "sidebar-width": "240px",
+                        "page-padding": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "kpi-value": ["Inter"],
+                        "body-base": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "kpi-value": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-base": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Form Element Utilities */
+        .input-standard {
+            @apply w-full border border-outline-variant rounded px-3 py-2 text-on-surface font-body-base bg-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors;
+        }
+        .label-standard {
+            @apply block mb-1 font-label-md text-label-md text-on-surface-variant;
+        }
+        .star-interactive {
+            @apply text-outline-variant hover:text-warning-text cursor-pointer transition-colors text-2xl;
+        }
+        .star-active {
+            @apply text-warning-text;
+        }
+        .star-interactive:hover ~ .star-interactive {
+             @apply text-outline-variant; /* Reset peers on hover */
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen text-text-primary antialiased font-body-base">
+<!-- Page Context: Task-focused form, suppressing main navigation shell to prioritize canvas -->
+<main class="w-full max-w-[1200px] mx-auto p-page-padding md:py-12 flex flex-col gap-8">
+<!-- Header -->
+<header class="flex flex-col gap-2">
+<a class="inline-flex items-center gap-2 text-secondary hover:text-primary transition-colors font-label-md text-label-md w-fit" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                Back to Performance
+            </a>
+<div class="flex flex-col md:flex-row md:items-baseline gap-2 mt-2">
+<h1 class="font-headline-lg text-headline-lg">New Performance Review</h1>
+<span class="font-headline-md text-headline-md text-secondary font-normal">— Daniel Wong</span>
+</div>
+</header>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-card-gap items-start">
+<!-- Left Column: The Form (Col-span 8) -->
+<div class="lg:col-span-8 bg-surface rounded-xl border border-outline-variant shadow-sm flex flex-col overflow-hidden">
+<div class="p-6 md:p-8 flex flex-col gap-8">
+<!-- Meta Data Section -->
+<section class="flex flex-col gap-4">
+<h2 class="font-headline-sm text-headline-sm text-text-primary border-b border-outline-variant/50 pb-2">Review Details</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="label-standard" for="review-period">Review Period</label>
+<select class="input-standard h-10 appearance-none bg-no-repeat bg-[right_0.75rem_center] bg-[length:16px_12px]" id="review-period" style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23464555%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E');">
+<option selected="" value="h1-2026">H1 2026</option>
+<option value="h2-2025">H2 2025</option>
+<option value="h1-2025">H1 2025</option>
+</select>
+</div>
+<div>
+<label class="label-standard" for="review-type">Review Type</label>
+<input class="input-standard h-10 bg-surface-container-low text-secondary cursor-not-allowed" disabled="" id="review-type" type="text" value="Bi-Annual Manager Evaluation">
+</div>
+</div>
+</section>
+<!-- Ratings Section -->
+<section class="flex flex-col gap-4">
+<h2 class="font-headline-sm text-headline-sm text-text-primary border-b border-outline-variant/50 pb-2">Core Competencies</h2>
+<p class="font-body-base text-body-base text-secondary mb-2">Rate the employee's performance in the following areas on a scale of 1 to 5.</p>
+<div class="flex flex-col border border-outline-variant/50 rounded-lg overflow-hidden bg-surface-bright/30">
+<!-- Rating Row: Work Quality -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 border-b border-outline-variant/50 hover:bg-surface-container-low/50 transition-colors">
+<div class="mb-2 sm:mb-0">
+<span class="block font-label-md text-label-md text-text-primary">Work Quality</span>
+<span class="block font-label-sm text-label-sm text-secondary font-normal">Accuracy, thoroughness, and reliability of output.</span>
+</div>
+<div aria-label="Rating for Work Quality" class="flex gap-1 group" role="radiogroup">
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive">star</span>
+</div>
+</div>
+<!-- Rating Row: Communication -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 border-b border-outline-variant/50 hover:bg-surface-container-low/50 transition-colors">
+<div class="mb-2 sm:mb-0">
+<span class="block font-label-md text-label-md text-text-primary">Communication</span>
+<span class="block font-label-sm text-label-sm text-secondary font-normal">Clarity in verbal and written interactions.</span>
+</div>
+<div aria-label="Rating for Communication" class="flex gap-1 group" role="radiogroup">
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive">star</span>
+<span class="material-symbols-outlined star-interactive">star</span>
+</div>
+</div>
+<!-- Rating Row: Ownership -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 border-b border-outline-variant/50 hover:bg-surface-container-low/50 transition-colors">
+<div class="mb-2 sm:mb-0">
+<span class="block font-label-md text-label-md text-text-primary">Ownership</span>
+<span class="block font-label-sm text-label-sm text-secondary font-normal">Taking responsibility for tasks and outcomes.</span>
+</div>
+<div aria-label="Rating for Ownership" class="flex gap-1 group" role="radiogroup">
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Rating Row: Collaboration -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 hover:bg-surface-container-low/50 transition-colors">
+<div class="mb-2 sm:mb-0">
+<span class="block font-label-md text-label-md text-text-primary">Collaboration</span>
+<span class="block font-label-sm text-label-sm text-secondary font-normal">Teamwork and cross-functional support.</span>
+</div>
+<div aria-label="Rating for Collaboration" class="flex gap-1 group" role="radiogroup">
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive star-active" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined star-interactive">star</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Text Feedback Section -->
+<section class="flex flex-col gap-6">
+<h2 class="font-headline-sm text-headline-sm text-text-primary border-b border-outline-variant/50 pb-2">Qualitative Feedback</h2>
+<div>
+<label class="label-standard flex items-center gap-2" for="strengths">
+<span class="material-symbols-outlined text-[16px] text-success-text">trending_up</span> Key Strengths
+                            </label>
+<textarea class="input-standard resize-y" id="strengths" placeholder="Detail specific instances where the employee excelled..." rows="4"></textarea>
+</div>
+<div>
+<label class="label-standard flex items-center gap-2" for="improvements">
+<span class="material-symbols-outlined text-[16px] text-warning-text">trending_down</span> Areas to Improve
+                            </label>
+<textarea class="input-standard resize-y" id="improvements" placeholder="Identify areas for growth and suggested actions..." rows="4"></textarea>
+</div>
+<div>
+<label class="label-standard" for="overall">Overall Comments</label>
+<textarea class="input-standard resize-y" id="overall" placeholder="Summarize the performance period and outlook..." rows="5"></textarea>
+</div>
+</section>
+</div>
+<!-- Form Actions (Sticky Footer inside card) -->
+<div class="bg-surface-container-low px-6 py-4 border-t border-outline-variant flex items-center justify-end gap-3 mt-auto">
+<button class="h-10 px-4 rounded border border-outline-variant text-text-primary bg-surface hover:bg-surface-bright transition-colors font-label-md text-label-md focus:ring-2 focus:ring-primary/20" type="button">
+                        Cancel
+                    </button>
+<button class="h-10 px-6 rounded bg-primary text-on-primary hover:bg-primary/90 transition-colors font-label-md text-label-md shadow-sm focus:ring-2 focus:ring-primary focus:ring-offset-1 focus:ring-offset-surface" type="button">
+                        Submit Review
+                    </button>
+</div>
+</div>
+<!-- Right Column: Employee Summary Panel (Col-span 4) -->
+<aside class="lg:col-span-4 sticky top-8 flex flex-col gap-6">
+<!-- Main Identity Card -->
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm p-6 flex flex-col items-center text-center relative overflow-hidden">
+<!-- Decorative subtle background element -->
+<div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-primary-fixed/30 to-transparent pointer-events-none"></div>
+<div class="relative z-10 mb-4 mt-2">
+<img class="w-24 h-24 rounded-full object-cover border-4 border-surface shadow-sm" data-alt="A professional headshot of a young Asian man in his early 30s with short neat hair, wearing a casual navy blue button-down shirt. The lighting is bright and even, set against a clean, light gray studio background. The mood is approachable and confident, fitting a modern corporate tech environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaeXkQ8mqecqyNwGPsfiQG6_oFjAAlMVXmU_v6u1378Tit9rtbW_QVJJS8wG9rIWreJW0cQzR07T1Npcb9F3VssxEp4glLLxmKiT5qMo1_70HRdW-jun_dkxi2TJNYuzJozQLSU1OgSohL_WK68BidYqIvpOkcrNETcQa68R6455UG4hrdiWK5KS4qM0xrs2h6jQI6rXChQiXAtx7XMxL7vCBaos-LKVeV_hncjDRz9HC5qYPYebFAAcc0nhsTaiIuZ-BOoue2Gjc">
+</div>
+<div class="relative z-10 w-full">
+<h3 class="font-headline-md text-headline-md text-text-primary">Daniel Wong</h3>
+<p class="font-body-base text-body-base text-primary mt-1 font-medium">Senior Product Designer</p>
+</div>
+<div class="w-full mt-6 pt-4 border-t border-outline-variant/50 flex flex-col gap-3 text-left">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">domain</span> Department
+                            </span>
+<span class="font-body-base text-body-base text-text-primary">Product &amp; Design</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">work_history</span> Tenure
+                            </span>
+<span class="font-body-base text-body-base text-text-primary">3 Years, 2 Months</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">location_on</span> Location
+                            </span>
+<span class="font-body-base text-body-base text-text-primary">San Francisco, CA</span>
+</div>
+</div>
+</div>
+<!-- Secondary Context Card (Optional, adds realism to HR form) -->
+<div class="bg-surface-bright rounded-xl border border-outline-variant p-5 shadow-sm text-sm">
+<div class="flex items-center gap-2 text-text-primary font-headline-sm text-headline-sm mb-3">
+<span class="material-symbols-outlined text-primary text-[18px]">history</span> Previous Review
+                    </div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md text-secondary">H2 2025 Rating</span>
+<span class="inline-flex items-center gap-1 bg-success-bg text-success-text px-2 py-0.5 rounded-full font-label-sm text-label-sm">
+                            4.2 Exceeds Expectations
+                        </span>
+</div>
+<p class="font-body-base text-body-base text-secondary mt-2 text-xs leading-relaxed">
+                        Daniel successfully led the redesign of the mobile dashboard, showing strong ownership. Areas noted for improvement were cross-team communication in early project phases.
+                    </p>
+</div>
+</aside>
+</div>
+</main>
+<script>
+        // Simple script to handle interactive star rating visualization for demo purposes
+        document.querySelectorAll('[role="radiogroup"]').forEach(group => {
+            const stars = Array.from(group.querySelectorAll('.star-interactive'));
+            
+            stars.forEach((star, index) => {
+                // Click interaction
+                star.addEventListener('click', () => {
+                    // Remove active class from all
+                    stars.forEach(s => {
+                        s.classList.remove('star-active');
+                        s.style.fontVariationSettings = "'FILL' 0";
+                    });
+                    
+                    // Add active class up to clicked index
+                    for (let i = 0; i <= index; i++) {
+                        stars[i].classList.add('star-active');
+                        stars[i].style.fontVariationSettings = "'FILL' 1";
+                    }
+                });
+
+                // Hover interaction (optional enhancement)
+                star.addEventListener('mouseenter', () => {
+                    // Visual feedback on hover without changing actual selection state immediately
+                    // This is complex to do purely in JS without a backing state, 
+                    // relying mostly on the CSS group hover for basic indication in this static demo.
+                });
+            });
+        });
+    </script>
+</body></html>

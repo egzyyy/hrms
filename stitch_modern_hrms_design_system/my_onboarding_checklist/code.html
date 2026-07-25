@@ -1,0 +1,206 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>My Onboarding - Nexus HR</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f7f9fb",
+                        "on-primary-container": "#dad7ff",
+                        "inverse-primary": "#c3c0ff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-secondary": "#ffffff",
+                        "danger-text": "#DC2626",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#777587",
+                        "surface-container-highest": "#e0e3e5",
+                        "info-bg": "#DBEAFE",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#4d44e3",
+                        "secondary": "#505f76",
+                        "warning-text": "#D97706",
+                        "danger-bg": "#FEE2E2",
+                        "outline-variant": "#c7c4d8",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed-variant": "#41474e",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#d3e4fe",
+                        "success-bg": "#DCFCE7",
+                        "surface": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "warning-bg": "#FEF3C7",
+                        "tertiary-container": "#5a6168",
+                        "secondary-container": "#d0e1fb",
+                        "text-primary": "#0F172A",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "success-text": "#16A34A",
+                        "primary-container": "#4f46e5",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-tertiary-fixed": "#161c22",
+                        "background": "#f7f9fb",
+                        "tertiary-fixed-dim": "#c1c7cf",
+                        "tertiary-fixed": "#dde3eb",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary": "#434950",
+                        "on-surface": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#464555",
+                        "surface-container": "#eceef0",
+                        "info-text": "#2563EB",
+                        "on-tertiary-container": "#d6dce4",
+                        "on-background": "#191c1e",
+                        "primary-fixed": "#e2dfff",
+                        "on-error-container": "#93000a",
+                        "primary": "#3525cd",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "grid-unit": "8px",
+                        "card-gap": "24px",
+                        "topbar-height": "64px",
+                        "gutter": "24px",
+                        "sidebar-width": "240px",
+                        "page-padding": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "kpi-value": ["Inter"],
+                        "body-base": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "kpi-value": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-base": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface h-screen overflow-hidden flex">
+<!-- Note: TopNavBar and SideNavBar are omitted as this is an onboarding flow (transactional/linear path) as per the instructions -->
+<main class="flex-1 flex flex-col h-full overflow-y-auto px-gutter py-page-padding items-center">
+<div class="w-full max-w-[800px] mt-8">
+<header class="mb-8 text-center">
+<h1 class="font-headline-lg text-headline-lg text-text-primary mb-2">My Onboarding</h1>
+<p class="font-body-base text-body-base text-on-surface-variant">Complete these steps to get ready for your first day.</p>
+</header>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-6 mb-8">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Progress</h2>
+<span class="font-label-md text-label-md text-primary">4 of 6 tasks completed</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2.5">
+<div class="bg-primary h-2.5 rounded-full" style="width: 66%"></div>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Completed Task 1 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-5 flex items-start gap-4 opacity-75">
+<div class="mt-1 flex-shrink-0 text-success-text">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1">
+<h3 class="font-label-md text-label-md text-secondary line-through">Welcome Video</h3>
+<p class="font-body-base text-body-base text-on-surface-variant line-through mt-1">Watch the welcome message from our CEO.</p>
+</div>
+</div>
+<!-- Completed Task 2 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-5 flex items-start gap-4 opacity-75">
+<div class="mt-1 flex-shrink-0 text-success-text">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1">
+<h3 class="font-label-md text-label-md text-secondary line-through">Emergency Contact</h3>
+<p class="font-body-base text-body-base text-on-surface-variant line-through mt-1">Provide an emergency contact for HR records.</p>
+</div>
+</div>
+<!-- Completed Task 3 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-5 flex items-start gap-4 opacity-75">
+<div class="mt-1 flex-shrink-0 text-success-text">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1">
+<h3 class="font-label-md text-label-md text-secondary line-through">Review Employee Handbook</h3>
+<p class="font-body-base text-body-base text-on-surface-variant line-through mt-1">Read and acknowledge the company guidelines.</p>
+</div>
+</div>
+<!-- Completed Task 4 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-5 flex items-start gap-4 opacity-75">
+<div class="mt-1 flex-shrink-0 text-success-text">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1">
+<h3 class="font-label-md text-label-md text-secondary line-through">Direct Deposit Setup</h3>
+<p class="font-body-base text-body-base text-on-surface-variant line-through mt-1">Enter your banking information for payroll.</p>
+</div>
+</div>
+<!-- Pending Task 1 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border-l-4 border-l-warning-text border-t border-b border-r border-outline-variant p-5 flex items-start gap-4 hover:bg-surface-container-low transition-colors duration-200 cursor-pointer">
+<div class="mt-1 flex-shrink-0">
+<input class="w-5 h-5 text-primary border-outline-variant rounded focus:ring-primary cursor-pointer" type="checkbox">
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-label-md text-label-md text-text-primary">Submit ID</h3>
+<span class="bg-warning-bg text-warning-text font-label-sm text-label-sm px-2 py-1 rounded-full">Due Today</span>
+</div>
+<p class="font-body-base text-body-base text-on-surface-variant mt-1">Upload a copy of your passport or driver's license.</p>
+</div>
+</div>
+<!-- Pending Task 2 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-5 flex items-start gap-4 hover:bg-surface-container-low transition-colors duration-200 cursor-pointer">
+<div class="mt-1 flex-shrink-0">
+<input class="w-5 h-5 text-primary border-outline-variant rounded focus:ring-primary cursor-pointer" type="checkbox">
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-label-md text-label-md text-text-primary">Complete Profile</h3>
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded-full">Due Tomorrow</span>
+</div>
+<p class="font-body-base text-body-base text-on-surface-variant mt-1">Add a profile picture and short bio to your directory listing.</p>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-end">
+<button class="bg-primary text-on-primary font-label-md text-label-md h-10 px-6 rounded-md hover:bg-primary/90 transition-colors shadow-sm disabled:opacity-50" disabled="">
+                    Complete Onboarding
+                </button>
+</div>
+</div>
+</main>
+</body></html>

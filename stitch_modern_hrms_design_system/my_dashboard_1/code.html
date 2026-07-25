@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Employee Dashboard - Nexus HR</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-bright": "#f7f9fb",
+                      "on-primary-container": "#dad7ff",
+                      "inverse-primary": "#c3c0ff",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "on-secondary": "#ffffff",
+                      "danger-text": "#DC2626",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "inverse-surface": "#2d3133",
+                      "outline": "#777587",
+                      "surface-container-highest": "#e0e3e5",
+                      "info-bg": "#DBEAFE",
+                      "surface-dim": "#d8dadc",
+                      "surface-tint": "#4d44e3",
+                      "secondary": "#505f76",
+                      "warning-text": "#D97706",
+                      "danger-bg": "#FEE2E2",
+                      "outline-variant": "#c7c4d8",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-tertiary-fixed-variant": "#41474e",
+                      "on-error": "#ffffff",
+                      "secondary-fixed": "#d3e4fe",
+                      "success-bg": "#DCFCE7",
+                      "surface": "#f7f9fb",
+                      "on-primary": "#ffffff",
+                      "warning-bg": "#FEF3C7",
+                      "tertiary-container": "#5a6168",
+                      "secondary-container": "#d0e1fb",
+                      "text-primary": "#0F172A",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "success-text": "#16A34A",
+                      "primary-container": "#4f46e5",
+                      "on-secondary-container": "#54647a",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "on-tertiary-fixed": "#161c22",
+                      "background": "#f7f9fb",
+                      "tertiary-fixed-dim": "#c1c7cf",
+                      "tertiary-fixed": "#dde3eb",
+                      "on-secondary-fixed": "#0b1c30",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#0f0069",
+                      "surface-container-low": "#f2f4f6",
+                      "tertiary": "#434950",
+                      "on-surface": "#191c1e",
+                      "error-container": "#ffdad6",
+                      "on-surface-variant": "#464555",
+                      "surface-container": "#eceef0",
+                      "info-text": "#2563EB",
+                      "on-tertiary-container": "#d6dce4",
+                      "on-background": "#191c1e",
+                      "primary-fixed": "#e2dfff",
+                      "on-error-container": "#93000a",
+                      "primary": "#3525cd",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container-high": "#e6e8ea"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "grid-unit": "8px",
+                      "card-gap": "24px",
+                      "topbar-height": "64px",
+                      "gutter": "24px",
+                      "sidebar-width": "240px",
+                      "page-padding": "32px"
+              },
+              "fontFamily": {
+                      "headline-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "kpi-value": ["Inter"],
+                      "body-base": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "headline-md": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "kpi-value": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+          font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface-bright text-text-primary antialiased font-body-base min-h-screen flex">
+<!-- SideNavBar (Shared Component) -->
+<aside class="w-[240px] h-screen fixed left-0 top-0 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none flex flex-col h-full py-page-padding overflow-y-auto z-20 hidden md:flex">
+<div class="px-gutter mb-8 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-inverse-primary leading-tight">Nexus Employee</h1>
+<p class="font-label-sm text-label-sm text-secondary">Enterprise Suite</p>
+</div>
+</div>
+
+<nav class="flex-1 flex flex-col gap-1 px-3">
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-primary dark:text-inverse-primary font-bold border-l-4 border-primary dark:border-inverse-primary bg-primary-fixed/10 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined filled text-[20px]">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-secondary dark:text-on-secondary-fixed-variant font-medium hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 cursor-pointer active:scale-95 transition-transform border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="font-label-md text-label-md">Directory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-secondary dark:text-on-secondary-fixed-variant font-medium hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 cursor-pointer active:scale-95 transition-transform border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-label-md text-label-md">Payroll</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-secondary dark:text-on-secondary-fixed-variant font-medium hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 cursor-pointer active:scale-95 transition-transform border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+<span class="font-label-md text-label-md">Time Off</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-secondary dark:text-on-secondary-fixed-variant font-medium hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 cursor-pointer active:scale-95 transition-transform border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span class="font-label-md text-label-md">Performance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-secondary dark:text-on-secondary-fixed-variant font-medium hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 cursor-pointer active:scale-95 transition-transform border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-3 flex flex-col gap-1 border-t border-outline-variant dark:border-outline pt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-secondary dark:text-on-secondary-fixed-variant font-medium hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-secondary dark:text-on-secondary-fixed-variant font-medium hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-h-screen md:ml-[240px]">
+<!-- TopNavBar (Shared Component) -->
+<header class="h-topbar-height fixed top-0 right-0 left-0 md:left-[240px] bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline z-10">
+<div class="flex justify-between items-center h-full px-gutter w-full">
+<nav class="hidden sm:flex items-center gap-6 h-full">
+<a class="h-full flex items-center font-label-md text-label-md text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pt-[2px]" href="#">
+                        Overview
+                    </a>
+<a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary dark:hover:text-inverse-primary transition-all pt-[2px]" href="#">
+                        Analytics
+                    </a>
+<a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary dark:hover:text-inverse-primary transition-all pt-[2px]" href="#">
+                        Reports
+                    </a>
+</nav>
+<div class="flex items-center gap-4 ml-auto">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center cursor-pointer border border-outline-variant overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a young woman with a warm smile, wearing business casual attire, against a soft, bright office background. The lighting is natural and flattering, embodying a modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATIonm7GDKx2I2C9-KtxLY6N_rD2OH7PkD3iR99Kgg7A8e13BET-L6q2IBdyL-00IISt_gGxhbd4JmmgwyFONPos1In-KWMq6kFZJ2io40w__QGh-BFh9YfsTMl_9KC2rfjdjADNMi4XnkgpvbsFk-DerIJHN7wlYcRSHmDSMQkEimDSr9L1cBAYpnX0fL5529SCJ_P5W2avTexOSHJBt99c9B_ync2LJ0AvsFGr3gJ537Mw0s7tXPxG615XDGz7I7SLoztXjeXvA">
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<main class="flex-1 pt-[calc(64px+32px)] px-gutter md:px-page-padding pb-page-padding max-w-[1200px] w-full mx-auto">
+<header class="mb-8">
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Good morning, Aisha</h2>
+<p class="font-body-base text-body-base text-secondary mt-1">Here's what's happening today.</p>
+</header>
+<!-- Row 1: KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-card-gap mb-card-gap">
+<!-- Attendance Card -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Attendance</h3>
+<div class="w-10 h-10 rounded bg-primary-fixed/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+</div>
+<p class="font-body-base text-body-base text-secondary mb-1">Today</p>
+<p class="font-kpi-value text-kpi-value text-text-primary">Oct 24</p>
+</div>
+<button class="w-full mt-6 bg-primary text-on-primary h-[40px] rounded font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">fingerprint</span>
+                        Check In
+                    </button>
+</div>
+<!-- Leave Balance Card -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Leave Balance</h3>
+<div class="w-10 h-10 rounded bg-secondary-container/50 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">beach_access</span>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-secondary">Annual</span>
+<span class="text-text-primary font-semibold">12 / 16 Days</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-secondary">Sick</span>
+<span class="text-text-primary font-semibold">8 / 10 Days</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-warning-text h-2 rounded-full" style="width: 80%"></div>
+</div>
+</div>
+</div>
+<a class="mt-4 inline-block font-label-md text-label-md text-primary hover:underline" href="#">Request Leave →</a>
+</div>
+<!-- Onboarding Card -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Onboarding</h3>
+<div class="w-10 h-10 rounded bg-success-bg flex items-center justify-center text-success-text">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+</div>
+<div class="mb-4">
+<p class="font-kpi-value text-kpi-value text-text-primary mb-1">4 <span class="font-headline-md text-headline-md text-secondary font-normal">/ 6</span></p>
+<p class="font-body-base text-body-base text-secondary">Tasks completed</p>
+</div>
+<div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 mb-4">
+<div class="bg-success-text h-2 rounded-full" style="width: 66%"></div>
+</div>
+<button class="w-full bg-surface-container hover:bg-surface-container-highest text-text-primary h-[40px] rounded font-label-md text-label-md transition-colors border border-outline-variant">
+                            Continue Onboarding
+                        </button>
+</div>
+</div>
+</div>
+<!-- Row 2: Data & Info -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-card-gap">
+<!-- Recent Leave Requests Table (Spans 2 cols) -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant flex flex-col">
+<div class="p-6 border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">My Recent Leave Requests</h3>
+<button class="text-secondary hover:text-primary p-1 rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface font-label-sm text-label-sm text-secondary border-b border-outline-variant">
+<th class="py-3 px-6 font-semibold">Type</th>
+<th class="py-3 px-6 font-semibold">Dates</th>
+<th class="py-3 px-6 font-semibold">Days</th>
+<th class="py-3 px-6 font-semibold">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-base text-body-base">
+<tr class="border-b border-outline-variant hover:bg-surface transition-colors">
+<td class="py-4 px-6 text-text-primary font-medium">Annual Leave</td>
+<td class="py-4 px-6 text-secondary">Nov 12 - Nov 15</td>
+<td class="py-4 px-6 text-secondary">4</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-warning-bg text-warning-text">
+                                            Pending
+                                        </span>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface transition-colors">
+<td class="py-4 px-6 text-text-primary font-medium">Sick Leave</td>
+<td class="py-4 px-6 text-secondary">Oct 02 - Oct 03</td>
+<td class="py-4 px-6 text-secondary">2</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-success-bg text-success-text">
+                                            Approved
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-surface transition-colors">
+<td class="py-4 px-6 text-text-primary font-medium">Annual Leave</td>
+<td class="py-4 px-6 text-secondary">Aug 20 - Aug 25</td>
+<td class="py-4 px-6 text-secondary">6</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-success-bg text-success-text">
+                                            Approved
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Upcoming Holidays List -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant flex flex-col">
+<div class="p-6 border-b border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Upcoming Holidays</h3>
+</div>
+<div class="p-4 flex-1">
+<ul class="space-y-1">
+<li class="flex items-center gap-4 p-3 rounded hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded bg-surface border border-outline-variant flex flex-col items-center justify-center text-primary">
+<span class="text-[10px] uppercase font-bold leading-none">Nov</span>
+<span class="text-[16px] font-bold leading-none mt-1">28</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-primary">Thanksgiving Day</p>
+<p class="font-label-sm text-label-sm text-secondary">Thursday</p>
+</div>
+</li>
+<li class="flex items-center gap-4 p-3 rounded hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded bg-surface border border-outline-variant flex flex-col items-center justify-center text-primary">
+<span class="text-[10px] uppercase font-bold leading-none">Nov</span>
+<span class="text-[16px] font-bold leading-none mt-1">29</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-primary">Day After Thanksgiving</p>
+<p class="font-label-sm text-label-sm text-secondary">Friday</p>
+</div>
+</li>
+<li class="flex items-center gap-4 p-3 rounded hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded bg-surface border border-outline-variant flex flex-col items-center justify-center text-primary">
+<span class="text-[10px] uppercase font-bold leading-none">Dec</span>
+<span class="text-[16px] font-bold leading-none mt-1">25</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-primary">Christmas Day</p>
+<p class="font-label-sm text-label-sm text-secondary">Wednesday</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="p-4 border-t border-outline-variant text-center">
+<a class="font-label-sm text-label-sm text-primary hover:underline" href="#">View Full Calendar</a>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+
+
+
+</body></html>

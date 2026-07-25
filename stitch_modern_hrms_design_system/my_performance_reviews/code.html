@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Nexus HR - My Reviews</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 20px; /* Default size matching standard icons */
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f7f9fb",
+                        "on-primary-container": "#dad7ff",
+                        "inverse-primary": "#c3c0ff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-secondary": "#ffffff",
+                        "danger-text": "#DC2626",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#777587",
+                        "surface-container-highest": "#e0e3e5",
+                        "info-bg": "#DBEAFE",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#4d44e3",
+                        "secondary": "#505f76",
+                        "warning-text": "#D97706",
+                        "danger-bg": "#FEE2E2",
+                        "outline-variant": "#c7c4d8",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed-variant": "#41474e",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#d3e4fe",
+                        "success-bg": "#DCFCE7",
+                        "surface": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "warning-bg": "#FEF3C7",
+                        "tertiary-container": "#5a6168",
+                        "secondary-container": "#d0e1fb",
+                        "text-primary": "#0F172A",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "success-text": "#16A34A",
+                        "primary-container": "#4f46e5",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-tertiary-fixed": "#161c22",
+                        "background": "#f7f9fb",
+                        "tertiary-fixed-dim": "#c1c7cf",
+                        "tertiary-fixed": "#dde3eb",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary": "#434950",
+                        "on-surface": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#464555",
+                        "surface-container": "#eceef0",
+                        "info-text": "#2563EB",
+                        "on-tertiary-container": "#d6dce4",
+                        "on-background": "#191c1e",
+                        "primary-fixed": "#e2dfff",
+                        "on-error-container": "#93000a",
+                        "primary": "#3525cd",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "grid-unit": "8px",
+                        "card-gap": "24px",
+                        "topbar-height": "64px",
+                        "gutter": "24px",
+                        "sidebar-width": "240px",
+                        "page-padding": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "kpi-value": ["Inter", "sans-serif"],
+                        "body-base": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "kpi-value": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-base": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-base min-h-screen flex flex-col md:flex-row antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Mobile Header (Hidden on Desktop) -->
+<header class="md:hidden flex items-center justify-between p-4 bg-surface-container-lowest border-b border-outline-variant z-50">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary font-bold">N</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Nexus HR</span>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</header>
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex w-[240px] h-screen fixed left-0 top-0 bg-surface-container-lowest border-r border-outline-variant shadow-sm flex-col py-page-padding overflow-y-auto z-40">
+<!-- Brand -->
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-sm">
+<span class="text-on-primary font-bold text-xl leading-none">N</span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary tracking-tight">Nexus Employee</h1>
+<p class="font-label-sm text-label-sm text-secondary">Enterprise Suite</p>
+</div>
+</div>
+<!-- CTA -->
+
+<!-- Main Nav -->
+<div class="flex-1 px-3 space-y-1">
+<!-- Dashboard -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<!-- Directory -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Directory</span>
+</a>
+<!-- Payroll -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Payroll</span>
+</a>
+<!-- Time Off -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span class="font-label-md text-label-md">Time Off</span>
+</a>
+<!-- Performance (ACTIVE) -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary font-bold border-l-4 border-primary bg-primary-fixed/10 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-label-md text-label-md">Performance</span>
+</a>
+<!-- Settings -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<!-- Footer Nav -->
+<div class="px-3 pt-6 border-t border-outline-variant/50 mt-auto space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200 cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200 cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[240px] flex flex-col min-h-screen relative">
+<!-- TopNavBar -->
+<header class="hidden md:flex h-topbar-height bg-surface border-b border-outline-variant justify-between items-center px-gutter w-full sticky top-0 z-30">
+<!-- Left: Product Name / Breadcrumb (Contextual) -->
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Nexus HR</span>
+<div class="h-4 w-px bg-outline-variant"></div>
+<nav class="flex gap-6">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-all" href="#">Overview</a>
+<a class="text-primary font-label-md text-label-md border-b-2 border-primary pb-[22px] pt-[24px]" href="#">My Reviews</a>
+</nav>
+</div>
+<!-- Right: Actions & Profile -->
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container border border-outline-variant overflow-hidden cursor-pointer ml-2">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2zvx1wZ9ITB8361V6KfivUp-2frAZ4AhJ82CP4RqQdi1fGHmbZ2dAViAS5c1ElUkWWKJ3bWCDgVLX4y88-LBTWBUcTTAeAFJRwAeGHfEs3f_nlqYDQJUNmvjEGrlQh0EUzO74eSEFhgSanTgGGOdDM4xx6WehE-zZFXgLKukSaw2rKXiPjfvT2QdCGXXDY5J4hl3hZP-xyB7cHqDOxhSSIXz5B4COr6C4S6wGyZkLnckfzPqVoJZtxTFW_zQKfOcudCSOJ7rLO5Q">
+</div>
+</div>
+</header>
+<!-- Page Content: Split View -->
+<div class="flex-1 p-4 md:p-page-padding bg-background w-full max-w-[1400px] mx-auto">
+<div class="mb-6">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-text-primary">Performance Reviews</h2>
+<p class="font-body-base text-body-base text-secondary mt-1">Track your performance evaluations and career progress.</p>
+</div>
+<!-- Bento/Split Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-card-gap items-start">
+<!-- Left Column: Review List -->
+<div class="lg:col-span-4 flex flex-col gap-3">
+<!-- Search/Filter (Minimal) -->
+<div class="relative mb-2">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-[20px]" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-base focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none" placeholder="Search reviews..." type="text">
+</div>
+<!-- Selected Card (Active) -->
+<div class="bg-surface-container-lowest border border-primary rounded-xl p-4 shadow-sm relative overflow-hidden cursor-pointer group transition-all">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">H1 2026 Review</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-bg text-warning-text font-label-sm text-label-sm border border-warning-text/20">Submitted</span>
+</div>
+<p class="font-body-base text-body-base text-secondary mb-3 text-sm">Manager: Sarah Jenkins</p>
+<div class="flex items-center text-secondary gap-1.5 mt-auto">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm">Finalized: Jul 15, 2026</span>
+</div>
+</div>
+<!-- Inactive Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 hover:shadow-sm hover:border-outline cursor-pointer group transition-all">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary transition-colors">H2 2025 Review</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-bg text-success-text font-label-sm text-label-sm border border-success-text/20">Acknowledged</span>
+</div>
+<p class="font-body-base text-body-base text-secondary mb-3 text-sm">Manager: Sarah Jenkins</p>
+<div class="flex items-center text-secondary gap-1.5 mt-auto">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm">Finalized: Jan 10, 2026</span>
+</div>
+</div>
+<!-- Inactive Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 hover:shadow-sm hover:border-outline cursor-pointer group transition-all">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary transition-colors">H1 2025 Review</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-bg text-success-text font-label-sm text-label-sm border border-success-text/20">Acknowledged</span>
+</div>
+<p class="font-body-base text-body-base text-secondary mb-3 text-sm">Manager: David Chen</p>
+<div class="flex items-center text-secondary gap-1.5 mt-auto">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm">Finalized: Jul 12, 2025</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Detail View (Similar to Payslip detail) -->
+<div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col h-full min-h-[600px]">
+<!-- Detail Header -->
+<div class="px-8 py-6 border-b border-outline-variant bg-surface-bright flex justify-between items-start">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h2 class="font-headline-md text-headline-md font-bold text-text-primary">H1 2026 Performance Review</h2>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-bg text-warning-text font-label-sm text-label-sm border border-warning-text/20">Action Required</span>
+</div>
+<p class="font-body-base text-body-base text-secondary">Review period: Jan 1, 2026 - Jun 30, 2026</p>
+</div>
+<div class="text-right">
+<div class="font-kpi-value text-kpi-value text-primary leading-none">4.5</div>
+<div class="font-label-sm text-label-sm text-secondary uppercase tracking-wide mt-1">Overall Rating</div>
+</div>
+</div>
+<!-- Detail Content Body -->
+<div class="p-8 flex-1 overflow-y-auto">
+<!-- Core Competencies Section -->
+<div class="mb-10">
+<h3 class="font-headline-sm text-headline-sm text-text-primary mb-4 border-b border-outline-variant pb-2">Core Competencies</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+<!-- Competency 1 -->
+<div class="flex justify-between items-center py-2">
+<span class="font-body-base text-body-base text-on-surface-variant font-medium">Communication</span>
+<div class="flex gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-outline-variant" data-icon="star">star</span>
+</div>
+</div>
+<!-- Competency 2 -->
+<div class="flex justify-between items-center py-2">
+<span class="font-body-base text-body-base text-on-surface-variant font-medium">Technical Skills</span>
+<div class="flex gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Competency 3 -->
+<div class="flex justify-between items-center py-2">
+<span class="font-body-base text-body-base text-on-surface-variant font-medium">Teamwork</span>
+<div class="flex gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Competency 4 -->
+<div class="flex justify-between items-center py-2">
+<span class="font-body-base text-body-base text-on-surface-variant font-medium">Initiative</span>
+<div class="flex gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-outline-variant" data-icon="star">star</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Manager Comments Section -->
+<div class="mb-8">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded-full bg-tertiary-container overflow-hidden">
+<img alt="Manager Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2-d23wZKoGUXzAGHfgQfUmWudC7Cq-bpYbCiEFdfpc53sMW3mvQTdAVdj94pCX3Ct5wVFBGwGK1kEtfDLT5P5hqFnYGiGwX3d6mxEUywQX09mfyigSylFdiCCobSn9vwX1A9--Q23gJglGgKjdKlQ8Ok--IBoTP061hoohpVLJI1kIu4Zw7m4yN-D1I0AYxEkdGuu5aki0Vf-KQ_5OeuKVjnsGQqhCOgcom7_jseqGw0RynSsNA68__dgtbjEYVZOCsL9Hvp54uU">
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary leading-none">Manager Comments</h3>
+<span class="font-label-sm text-label-sm text-secondary">Sarah Jenkins</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/50">
+<p class="font-body-base text-body-base text-on-surface-variant leading-relaxed">
+                                    You have shown exceptional growth in technical proficiency over this past half. Your work on the core infrastructure migration was instrumental to the team's success, demonstrating both deep knowledge and a willingness to tackle complex, ambiguous problems. 
+                                    <br><br>
+                                    Moving forward, I would like to see you take a slightly more active role in cross-departmental communication, ensuring that stakeholders outside of engineering are kept fully in the loop on technical roadblocks. Overall, a very strong performance this cycle.
+                                </p>
+</div>
+</div>
+</div>
+<!-- Detail Footer / Action Area -->
+<div class="px-8 py-5 border-t border-outline-variant bg-surface-container-lowest flex justify-end items-center gap-4">
+<span class="font-label-sm text-label-sm text-secondary mr-auto">By acknowledging, you confirm you have reviewed this evaluation.</span>
+<button class="px-6 py-2.5 bg-surface-container-highest border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors">Download PDF</button>
+<button class="px-6 py-2.5 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary-container shadow-sm transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+                            Acknowledge Review
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+
+
+</body></html>

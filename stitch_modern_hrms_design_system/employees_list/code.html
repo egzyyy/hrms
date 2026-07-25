@@ -1,0 +1,450 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Nexus HR - Employees</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-bright": "#f7f9fb",
+                      "on-primary-container": "#dad7ff",
+                      "inverse-primary": "#c3c0ff",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "on-secondary": "#ffffff",
+                      "danger-text": "#DC2626",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "inverse-surface": "#2d3133",
+                      "outline": "#777587",
+                      "surface-container-highest": "#e0e3e5",
+                      "info-bg": "#DBEAFE",
+                      "surface-dim": "#d8dadc",
+                      "surface-tint": "#4d44e3",
+                      "secondary": "#505f76",
+                      "warning-text": "#D97706",
+                      "danger-bg": "#FEE2E2",
+                      "outline-variant": "#c7c4d8",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-tertiary-fixed-variant": "#41474e",
+                      "on-error": "#ffffff",
+                      "secondary-fixed": "#d3e4fe",
+                      "success-bg": "#DCFCE7",
+                      "surface": "#f7f9fb",
+                      "on-primary": "#ffffff",
+                      "warning-bg": "#FEF3C7",
+                      "tertiary-container": "#5a6168",
+                      "secondary-container": "#d0e1fb",
+                      "text-primary": "#0F172A",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "success-text": "#16A34A",
+                      "primary-container": "#4f46e5",
+                      "on-secondary-container": "#54647a",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "on-tertiary-fixed": "#161c22",
+                      "background": "#f7f9fb",
+                      "tertiary-fixed-dim": "#c1c7cf",
+                      "tertiary-fixed": "#dde3eb",
+                      "on-secondary-fixed": "#0b1c30",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#0f0069",
+                      "surface-container-low": "#f2f4f6",
+                      "tertiary": "#434950",
+                      "on-surface": "#191c1e",
+                      "error-container": "#ffdad6",
+                      "on-surface-variant": "#464555",
+                      "surface-container": "#eceef0",
+                      "info-text": "#2563EB",
+                      "on-tertiary-container": "#d6dce4",
+                      "on-background": "#191c1e",
+                      "primary-fixed": "#e2dfff",
+                      "on-error-container": "#93000a",
+                      "primary": "#3525cd",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container-high": "#e6e8ea"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "grid-unit": "8px",
+                      "card-gap": "24px",
+                      "topbar-height": "64px",
+                      "gutter": "24px",
+                      "sidebar-width": "240px",
+                      "page-padding": "32px"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "kpi-value": [
+                              "Inter"
+                      ],
+                      "body-base": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "kpi-value": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-base": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-base min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen py-page-padding overflow-y-auto w-[240px] fixed left-0 top-0 border-r border-outline-variant shadow-sm bg-surface-container-lowest z-20">
+<div class="px-gutter mb-8">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary flex items-center gap-2">
+<img alt="HRMS Corporate Logo" class="w-8 h-8 object-contain rounded" data-alt="A clean, modern geometric logo for a corporate HR SaaS platform, using indigo and subtle slate tones. Professional, corporate, minimalist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0jb5XE8fIs7Gt_AdWsumjzmYmx_eAe1SEYl-qkv19Hd8g-9Bz5ztOU5j_mSIVfuW30tukAhoqcK-fEWeKjtZzNtYC_Bckt0y_vWVe4OgsH8XcSK6cwoC5hIFWt3wAsu7BCLhaOkSEnd9MiuYYqQS1sxaMVgpry4FdgggAhDfAm3yzSEMZ57WjUTBsw801mS-HeUFu555Ygokx036g3le9G2TWt4LJ9BoYBfp4jFFUUZCq8NW-rVmxK13xmFaF26zTiduuOl1PLD8">
+                Nexus HR
+            </h1>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Enterprise Suite</p>
+</div>
+<div class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary font-bold border-l-4 border-primary bg-primary-fixed/10 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="group" data-weight="fill" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md">Directory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Payroll</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="event_available">event_available</span>
+<span class="font-label-md text-label-md">Time Off</span>
+</a>
+
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="px-4 mt-8 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[240px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="h-topbar-height bg-surface border-b border-outline-variant flex justify-between items-center px-gutter w-full z-10 sticky top-0">
+<div class="flex items-center gap-6">
+<!-- Search -->
+<div class="hidden md:flex relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-[20px]">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded bg-surface-container-low border-transparent focus:border-outline-variant focus:bg-surface-container-lowest focus:ring-0 text-body-base font-body-base transition-colors" placeholder="Search..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-secondary hover:text-primary transition-all p-2 rounded-full hover:bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-secondary hover:text-primary transition-all p-2 rounded-full hover:bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+<button class="flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="Professional corporate headshot of a female executive, neutral expression, modern office lighting, light background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjRScFFut13H1ioaGskHTbVX6s2dYZ2JlqDMelIcODLpLvVwQlbc9atemnCHH4eOQuzb8_S1hTC4kMijmv3v78_KY591pUbXfhsFrmPrsqVgbX_i03jjHj8-uAjEPXW1uFoMJP667fZ1bfWXhDEGhubjz6Ow55fVqyH2Fs-vwkQlFS7pddQoX5jQYdr2-3m-cRw4_2diD1EvAJmw_BRm3eUzbtlj5k0tcxnpI2g4ByVALUWXqGfmqIecv9xuxHKFqxJV_5P3DIsc8">
+</button>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 p-gutter md:p-page-padding max-w-[1200px] w-full mx-auto">
+<!-- Header & Toolbar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-card-gap">
+<div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-text-primary">Employees</h2>
+<p class="font-body-base text-body-base text-secondary mt-1">Manage your workforce directory and roles.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="h-10 px-4 bg-primary text-on-primary font-label-md text-label-md rounded flex items-center gap-2 hover:bg-primary-container transition-colors shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Add Employee
+                    </button>
+</div>
+</div>
+<!-- Filters -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-4 mb-4 shadow-[0_1px_3px_rgba(0,0,0,0.06)] flex flex-wrap gap-4 items-center">
+<div class="relative w-full md:w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-[20px]">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary text-body-base font-body-base transition-colors" placeholder="Search name or email" type="text">
+</div>
+<div class="relative min-w-[160px]">
+<select class="w-full h-10 pl-3 pr-8 rounded border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary text-body-base font-body-base appearance-none cursor-pointer">
+<option value="">All Departments</option>
+<option value="engineering">Engineering</option>
+<option value="sales">Sales</option>
+<option value="hr">HR</option>
+<option value="finance">Finance</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-secondary pointer-events-none">arrow_drop_down</span>
+</div>
+<div class="relative min-w-[140px]">
+<select class="w-full h-10 pl-3 pr-8 rounded border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary text-body-base font-body-base appearance-none cursor-pointer">
+<option value="">All Statuses</option>
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+<option value="on-leave">On Leave</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-secondary pointer-events-none">arrow_drop_down</span>
+</div>
+<button class="h-10 px-4 border border-outline-variant text-secondary font-label-md text-label-md rounded hover:bg-surface-container-low transition-colors flex items-center gap-2 ml-auto">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                    More Filters
+                </button>
+</div>
+<!-- Data Table -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-[0_1px_3px_rgba(0,0,0,0.06)] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface border-b border-outline-variant">
+<th class="px-4 py-3 font-label-sm text-label-sm font-semibold text-secondary whitespace-nowrap">Employee</th>
+<th class="px-4 py-3 font-label-sm text-label-sm font-semibold text-secondary whitespace-nowrap">Department</th>
+<th class="px-4 py-3 font-label-sm text-label-sm font-semibold text-secondary whitespace-nowrap">Job Title</th>
+<th class="px-4 py-3 font-label-sm text-label-sm font-semibold text-secondary whitespace-nowrap">Manager</th>
+<th class="px-4 py-3 font-label-sm text-label-sm font-semibold text-secondary whitespace-nowrap">Hire Date</th>
+<th class="px-4 py-3 font-label-sm text-label-sm font-semibold text-secondary whitespace-nowrap">Status</th>
+<th class="px-4 py-3 font-label-sm text-label-sm font-semibold text-secondary text-right whitespace-nowrap">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-base text-body-base divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-3">
+<div class="flex items-center gap-3">
+<img alt="Sarah Jenkins" class="w-8 h-8 rounded-full object-cover bg-surface-container" data-alt="Professional corporate headshot of a male software engineer, casual attire, modern office, well-lit." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm8U8gludasua6-omK81D8eLwRuPQC6BqqEPsQ7GsRdDi1yRWhx8SCVCV1bjmr1z3tRfOBaz-4fSLhRPSs_MNMXv31xFnYacbD9TBgYmLtdfj7aOx1gQ8C8auRJkphy38ODYZDZsKHxY5bFHFyyP_ierGzC6zyGpaX6iiOm6tPEPKUFuxaGVDigt0ujD-Jd1JF26PxSE77h4Y4PaHHR1zDBoQ3Wvvnyd0AykMyoDse8FmQ5MfJL4YpWzY7YsLVckBPzdZzWhDZFWA">
+<div>
+<p class="font-medium text-text-primary">Sarah Jenkins</p>
+<p class="text-[12px] text-secondary">sarah.j@nexushr.com</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 text-secondary">Engineering</td>
+<td class="px-4 py-3 text-secondary">Senior Frontend Eng</td>
+<td class="px-4 py-3 text-secondary">Michael Chang</td>
+<td class="px-4 py-3 text-secondary">Mar 12, 2021</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-success-bg text-success-text">Active</span>
+</td>
+<td class="px-4 py-3 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 text-secondary hover:text-primary transition-colors rounded"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1 text-secondary hover:text-primary transition-colors rounded"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-medium text-sm">MR</div>
+<div>
+<p class="font-medium text-text-primary">Marcus Reed</p>
+<p class="text-[12px] text-secondary">m.reed@nexushr.com</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 text-secondary">Sales</td>
+<td class="px-4 py-3 text-secondary">Account Executive</td>
+<td class="px-4 py-3 text-secondary">Jessica Alba</td>
+<td class="px-4 py-3 text-secondary">Nov 05, 2022</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-success-bg text-success-text">Active</span>
+</td>
+<td class="px-4 py-3 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 text-secondary hover:text-primary transition-colors rounded"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1 text-secondary hover:text-primary transition-colors rounded"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-3">
+<div class="flex items-center gap-3">
+<img alt="Elena Rodriguez" class="w-8 h-8 rounded-full object-cover bg-surface-container" data-alt="Corporate headshot of a female HR director, professional blazer, neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjOTvlZc8YiDHru_Tio_9dUgzb9X96Kz0qeoNiNTk58y50V1jRTpqquxCzkwl-AVcnLwpPT62lr01sE8jz1bMsY-P9AklIuF4kL_8wyYc30M093Bm5s3KhWTvoykY_NXNAiFEB1A8f_Wms_jRE2S-6Gg8TwXvQt_hM5OGtlFXHsd8CVGDhZaV6IB3hXe-CvvlrNduaz-vHk2a_rSqcJqPSl2XL98n5zC0WwH3VdJk7d3bcApoDuXe-gMcfvohQkOuMzoLI3Vzc9aw">
+<div>
+<p class="font-medium text-text-primary">Elena Rodriguez</p>
+<p class="text-[12px] text-secondary">elena.r@nexushr.com</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 text-secondary">HR</td>
+<td class="px-4 py-3 text-secondary">HR Business Partner</td>
+<td class="px-4 py-3 text-secondary">David Kim</td>
+<td class="px-4 py-3 text-secondary">Jan 18, 2020</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-warning-bg text-warning-text">On Leave</span>
+</td>
+<td class="px-4 py-3 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 text-secondary hover:text-primary transition-colors rounded"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1 text-secondary hover:text-primary transition-colors rounded"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary font-medium text-sm">TC</div>
+<div>
+<p class="font-medium text-text-primary">Thomas Chen</p>
+<p class="text-[12px] text-secondary">t.chen@nexushr.com</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 text-secondary">Finance</td>
+<td class="px-4 py-3 text-secondary">Financial Analyst</td>
+<td class="px-4 py-3 text-secondary">Amanda Waller</td>
+<td class="px-4 py-3 text-secondary">Aug 22, 2023</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-success-bg text-success-text">Active</span>
+</td>
+<td class="px-4 py-3 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 text-secondary hover:text-primary transition-colors rounded"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1 text-secondary hover:text-primary transition-colors rounded"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-4 py-3 border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between sm:px-6">
+<div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+<div>
+<p class="text-sm text-secondary font-body-base">
+                                Showing <span class="font-medium text-text-primary">1</span> to <span class="font-medium text-text-primary">4</span> of <span class="font-medium text-text-primary">97</span> results
+                            </p>
+</div>
+<div>
+<nav aria-label="Pagination" class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
+<a class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-outline-variant bg-surface-container-lowest text-sm font-medium text-secondary hover:bg-surface-container-low" href="#">
+<span class="sr-only">Previous</span>
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</a>
+<a aria-current="page" class="z-10 bg-primary-fixed/20 border-primary text-primary relative inline-flex items-center px-4 py-2 border text-sm font-medium" href="#">
+                                    1
+                                </a>
+<a class="bg-surface-container-lowest border-outline-variant text-secondary hover:bg-surface-container-low relative inline-flex items-center px-4 py-2 border text-sm font-medium" href="#">
+                                    2
+                                </a>
+<a class="bg-surface-container-lowest border-outline-variant text-secondary hover:bg-surface-container-low relative inline-flex items-center px-4 py-2 border text-sm font-medium" href="#">
+                                    3
+                                </a>
+<span class="relative inline-flex items-center px-4 py-2 border border-outline-variant bg-surface-container-lowest text-sm font-medium text-secondary">
+                                    ...
+                                </span>
+<a class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-outline-variant bg-surface-container-lowest text-sm font-medium text-secondary hover:bg-surface-container-low" href="#">
+<span class="sr-only">Next</span>
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</a>
+</nav>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+</body></html>

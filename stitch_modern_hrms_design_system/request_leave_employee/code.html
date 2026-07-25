@@ -1,0 +1,413 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Nexus HR - Request Leave</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-bright": "#f7f9fb",
+                      "on-primary-container": "#dad7ff",
+                      "inverse-primary": "#c3c0ff",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "on-secondary": "#ffffff",
+                      "danger-text": "#DC2626",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "inverse-surface": "#2d3133",
+                      "outline": "#777587",
+                      "surface-container-highest": "#e0e3e5",
+                      "info-bg": "#DBEAFE",
+                      "surface-dim": "#d8dadc",
+                      "surface-tint": "#4d44e3",
+                      "secondary": "#505f76",
+                      "warning-text": "#D97706",
+                      "danger-bg": "#FEE2E2",
+                      "outline-variant": "#c7c4d8",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-tertiary-fixed-variant": "#41474e",
+                      "on-error": "#ffffff",
+                      "secondary-fixed": "#d3e4fe",
+                      "success-bg": "#DCFCE7",
+                      "surface": "#f7f9fb",
+                      "on-primary": "#ffffff",
+                      "warning-bg": "#FEF3C7",
+                      "tertiary-container": "#5a6168",
+                      "secondary-container": "#d0e1fb",
+                      "text-primary": "#0F172A",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "success-text": "#16A34A",
+                      "primary-container": "#4f46e5",
+                      "on-secondary-container": "#54647a",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "on-tertiary-fixed": "#161c22",
+                      "background": "#f7f9fb",
+                      "tertiary-fixed-dim": "#c1c7cf",
+                      "tertiary-fixed": "#dde3eb",
+                      "on-secondary-fixed": "#0b1c30",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#0f0069",
+                      "surface-container-low": "#f2f4f6",
+                      "tertiary": "#434950",
+                      "on-surface": "#191c1e",
+                      "error-container": "#ffdad6",
+                      "on-surface-variant": "#464555",
+                      "surface-container": "#eceef0",
+                      "info-text": "#2563EB",
+                      "on-tertiary-container": "#d6dce4",
+                      "on-background": "#191c1e",
+                      "primary-fixed": "#e2dfff",
+                      "on-error-container": "#93000a",
+                      "primary": "#3525cd",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container-high": "#e6e8ea"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "grid-unit": "8px",
+                      "card-gap": "24px",
+                      "topbar-height": "64px",
+                      "gutter": "24px",
+                      "sidebar-width": "240px",
+                      "page-padding": "32px"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "kpi-value": [
+                              "Inter"
+                      ],
+                      "body-base": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "kpi-value": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-base": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-hidden">
+<!-- App Shell Container -->
+<div class="flex h-screen w-full relative">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col w-sidebar-width h-screen fixed left-0 top-0 bg-surface-container-lowest border-r border-outline-variant shadow-sm z-10 py-page-padding overflow-y-auto">
+<!-- Brand -->
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-on-primary font-bold">N</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Nexus HR</h1>
+<p class="font-label-sm text-label-sm text-secondary">Enterprise Suite</p>
+</div>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Directory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Payroll</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary font-bold border-l-4 border-primary bg-primary-fixed/10 cursor-pointer active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined fill" data-icon="event_available">event_available</span>
+<span class="font-label-md text-label-md">Time Off</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-label-md text-label-md">Performance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- Footer Action & Nav -->
+<div class="px-4 mt-auto space-y-4">
+
+<div class="pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+<span class="font-label-sm text-label-sm">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-secondary font-medium hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span class="font-label-sm text-label-sm">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[240px] flex flex-col h-screen relative">
+<!-- TopNavBar -->
+<header class="h-topbar-height bg-surface border-b border-outline-variant flex justify-between items-center px-gutter w-full shrink-0 z-10">
+<!-- Navigation Links -->
+<nav class="flex items-center gap-6 h-full">
+<a class="h-full flex items-center text-on-surface-variant font-label-md text-label-md hover:text-primary transition-all" href="#">Overview</a>
+<a class="h-full flex items-center text-on-surface-variant font-label-md text-label-md hover:text-primary transition-all" href="#">Analytics</a>
+<a class="h-full flex items-center text-on-surface-variant font-label-md text-label-md hover:text-primary transition-all" href="#">Reports</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant cursor-pointer">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="Professional corporate headshot of a smiling employee in a modern brightly lit office setting, soft background blur, high quality corporate aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8baUnOk_iliELBmOW-v3VkRs9wjJ6r8PM1_lWSGGxsMU_jJLs9gmRpkI9nEkrfUjA_GXRq9oxIjd1EqrMLsOo2KahKgJckITGj1jKzXJeNgZGG_ESuxsU8dxADT_oX_pVQCgrgyrha3aqof4ajfHzD-S8lMdZ1EaIoZjQGSIfBdsOCnSGajw4VDZszFGYez7M4y6Xk-kCKCYb38F94u2_h7O_uaXYe4mQpyiy0jnW1qq8gI0Aw6cAr2LhX-5kSK7-UljYP4bknEU">
+</div>
+</div>
+</header>
+<!-- Page Content (Blurred/Background) -->
+<div class="flex-1 overflow-y-auto p-page-padding pb-32 filter blur-sm pointer-events-none select-none transition-all duration-300">
+<div class="max-w-[1200px] mx-auto">
+<!-- Header -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">My Leave</h2>
+<p class="font-body-base text-body-base text-secondary mt-1">Manage your time off requests and balances.</p>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md shadow-sm opacity-50">
+                            Request Leave
+                        </button>
+</div>
+<!-- Balance Cards (KPI style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-card-gap mb-8">
+<!-- Annual Leave -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-info-bg flex items-center justify-center text-info-text">
+<span class="material-symbols-outlined">beach_access</span>
+</div>
+<span class="bg-surface-container-low text-secondary px-2 py-1 rounded-full font-label-sm text-label-sm">2024</span>
+</div>
+<h3 class="font-kpi-value text-kpi-value text-text-primary mb-1">12<span class="text-headline-md text-secondary ml-1 font-normal">days</span></h3>
+<p class="font-label-sm text-label-sm text-secondary font-medium">Annual Leave Available</p>
+</div>
+<!-- Sick Leave -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-success-bg flex items-center justify-center text-success-text">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<span class="bg-surface-container-low text-secondary px-2 py-1 rounded-full font-label-sm text-label-sm">2024</span>
+</div>
+<h3 class="font-kpi-value text-kpi-value text-text-primary mb-1">5<span class="text-headline-md text-secondary ml-1 font-normal">days</span></h3>
+<p class="font-label-sm text-label-sm text-secondary font-medium">Sick Leave Available</p>
+</div>
+<!-- Unpaid Leave -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">work_off</span>
+</div>
+</div>
+<h3 class="font-kpi-value text-kpi-value text-text-primary mb-1">∞</h3>
+<p class="font-label-sm text-label-sm text-secondary font-medium">Unpaid Leave</p>
+</div>
+</div>
+<!-- Recent Requests Table Shell -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Recent Requests</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="p-8 text-center text-secondary font-body-base text-body-base">
+<span class="material-symbols-outlined text-[48px] text-outline-variant mb-4 opacity-50 block mx-auto">history</span>
+                            No recent leave requests found.
+                        </div>
+</div>
+</div>
+</div>
+<!-- Modal Overlay & Container -->
+<div aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center px-4 bg-surface-on-surface/40 backdrop-blur-[2px]" role="dialog">
+<!-- Overlay background (Clickable to close usually) -->
+<div class="absolute inset-0 bg-text-primary/20 transition-opacity"></div>
+<!-- Modal Panel -->
+<div class="relative bg-surface-container-lowest rounded-xl shadow-lg border border-outline-variant w-full max-w-lg overflow-hidden transform transition-all flex flex-col max-h-[921px]">
+<!-- Modal Header -->
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest shrink-0">
+<h3 class="font-headline-md text-headline-md text-text-primary">Request Leave</h3>
+<button class="text-secondary hover:text-text-primary transition-colors p-1 rounded-md hover:bg-surface-container-low">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-6 overflow-y-auto flex-1 space-y-6">
+<!-- Leave Type -->
+<div>
+<label class="block font-label-md text-label-md text-text-primary mb-1.5" for="leave_type">Leave Type <span class="text-danger-text">*</span></label>
+<div class="relative">
+<select class="w-full h-10 pl-3 pr-10 text-body-base font-body-base border border-outline-variant rounded-md appearance-none focus:ring-1 focus:ring-primary focus:border-primary bg-surface-container-lowest" id="leave_type">
+<option disabled="" selected="" value="">Select a leave type</option>
+<option selected="" value="annual">Annual Leave</option>
+<option value="sick">Sick Leave</option>
+<option value="unpaid">Unpaid Leave</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-secondary">
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Date Pickers (Start/End) -->
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-text-primary mb-1.5" for="start_date">Start Date <span class="text-danger-text">*</span></label>
+<div class="relative">
+<input class="w-full h-10 px-3 text-body-base font-body-base border border-outline-variant rounded-md focus:ring-1 focus:ring-primary focus:border-primary text-text-primary bg-surface-container-lowest [&amp;::-webkit-calendar-picker-indicator]:opacity-50 [&amp;::-webkit-calendar-picker-indicator]:cursor-pointer" id="start_date" type="date" value="2024-10-15">
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-primary mb-1.5" for="end_date">End Date <span class="text-danger-text">*</span></label>
+<div class="relative">
+<input class="w-full h-10 px-3 text-body-base font-body-base border border-outline-variant rounded-md focus:ring-1 focus:ring-primary focus:border-primary text-text-primary bg-surface-container-lowest [&amp;::-webkit-calendar-picker-indicator]:opacity-50 [&amp;::-webkit-calendar-picker-indicator]:cursor-pointer" id="end_date" type="date" value="2024-10-17">
+</div>
+</div>
+</div>
+<!-- Computed Summary Panel -->
+<div class="bg-surface-bright rounded-lg p-4 border border-outline-variant space-y-3">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-secondary">Duration</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">3 working days</span>
+</div>
+<div class="h-px w-full bg-outline-variant/50"></div>
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-secondary">Remaining after approval</span>
+<span class="font-label-sm text-label-sm font-medium text-warning-text bg-warning-bg px-2 py-0.5 rounded-full">9 days</span>
+</div>
+</div>
+<!-- Reason -->
+<div>
+<label class="block font-label-md text-label-md text-text-primary mb-1.5" for="reason">Reason (Optional)</label>
+<textarea class="w-full p-3 text-body-base font-body-base border border-outline-variant rounded-md focus:ring-1 focus:ring-primary focus:border-primary bg-surface-container-lowest resize-none" id="reason" placeholder="Add any necessary details for your manager..." rows="3"></textarea>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-6 py-4 border-t border-outline-variant bg-surface-container-lowest flex justify-end gap-3 shrink-0">
+<button class="px-4 py-2 h-10 rounded-md border border-outline-variant text-text-primary font-label-md text-label-md hover:bg-surface-container-low transition-colors">
+                            Cancel
+                        </button>
+<button class="px-4 py-2 h-10 rounded-md bg-primary text-on-primary font-label-md text-label-md hover:bg-primary/90 shadow-sm transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">send</span>
+                            Submit Request
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+
+</body></html>
