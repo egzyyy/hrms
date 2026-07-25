@@ -1,6 +1,6 @@
 import type {
   Employee, LeaveRequest, LeaveType, Holiday, ActivityItem, Role,
-  OnboardingTask, PayrollRun, LeavePolicy,
+  OnboardingTask, PayrollRun, LeavePolicy, Review,
 } from "@/lib/types";
 
 export interface Session { email: string; role: Role; employeeId: string; }
@@ -40,6 +40,15 @@ export interface EmployeeInput {
 }
 
 export interface LeaveWithEmployee { request: LeaveRequest; employeeName: string; employeeDept: string; }
+export interface TeamLeaveItem {
+  request: LeaveRequest; employeeName: string; employeeDept: string;
+  remaining: number; entitlement: number; conflictCount: number;
+}
+export interface ReviewTarget { employee: Employee; lastReview: Review | null; }
+export interface ReviewInput {
+  employeeId: string; reviewerId: string; cycle: string;
+  ratings: Record<string, number>; strengths: string; improvements: string; comments: string;
+}
 export interface AttendanceRow {
   employeeId: string; name: string; department: string;
   status: "Present" | "Absent" | "On-leave"; checkIn: string | null; checkOut: string | null; hours: number;
@@ -58,9 +67,17 @@ export interface ApiClient {
   };
   leave: {
     listForApprover(approverId: string): Promise<LeaveRequest[]>;
+    teamRequests(approverId: string): Promise<TeamLeaveItem[]>;
     listAll(): Promise<LeaveWithEmployee[]>;
     approve(id: string): Promise<LeaveRequest>;
-    reject(id: string): Promise<LeaveRequest>;
+    reject(id: string, note?: string): Promise<LeaveRequest>;
+  };
+  team: {
+    members(managerId: string): Promise<Employee[]>;
+  };
+  reviews: {
+    listForReviewer(reviewerId: string): Promise<ReviewTarget[]>;
+    create(input: ReviewInput): Promise<Review>;
   };
   dashboard: {
     admin(): Promise<AdminDashboardData>;
@@ -71,6 +88,7 @@ export interface ApiClient {
     checkIn(employeeId: string): Promise<AttendanceToday>;
     checkOut(employeeId: string): Promise<AttendanceToday>;
     listForToday(): Promise<AttendanceRow[]>;
+    listForTeam(managerId: string): Promise<AttendanceRow[]>;
   };
   payroll: {
     draft(period: string): Promise<PayrollDraft>;

@@ -18,6 +18,8 @@ function hoursBetween(a: string | null, b: string | null): number {
 
 const ALLOWANCE = 500;
 const deductionsFor = (base: number) => Math.round(base * 0.11);
+const rangesOverlap = (aStart: string, aEnd: string, bStart: string, bEnd: string) =>
+  aStart <= bEnd && bStart <= aEnd;
 
 export function createMockApi(): ApiClient {
   const db = createSeed();
@@ -26,6 +28,19 @@ export function createMockApi(): ApiClient {
   const attendance = new Map<string, AttendanceToday>();
   const attendanceFor = (employeeId: string): AttendanceToday =>
     attendance.get(employeeId) ?? { employeeId, checkedInAt: null, checkedOutAt: null };
+
+  const buildAttendanceRows = (list: Employee[]) =>
+    list.filter((e) => e.status === "Active").map((e, i) => {
+      const onLeave = db.outTodayIds.includes(e.id);
+      const live = attendance.get(e.id);
+      const checkIn = onLeave ? null : live?.checkedInAt ?? `09:${String((i % 12) + 1).padStart(2, "0")}`;
+      const checkOut = onLeave ? null : live?.checkedOutAt ?? null;
+      return {
+        employeeId: e.id, name: e.name, department: e.department,
+        status: (onLeave ? "On-leave" : "Present") as "Present" | "Absent" | "On-leave",
+        checkIn, checkOut, hours: hoursBetween(checkIn, checkOut),
+      };
+    });
 
   return {
     auth: {
@@ -62,6 +77,25 @@ export function createMockApi(): ApiClient {
     leave: {
       listForApprover: (approverId) =>
         delay(db.leaveRequests.filter((r) => r.approverId === approverId).map((r) => ({ ...r }))),
+      teamRequests: (approverId) => {
+        const by = empById();
+        const mine = db.leaveRequests.filter((r) => r.approverId === approverId);
+        return delay(
+          mine.map((request) => {
+            const emp = by.get(request.employeeId);
+            const bal = db.leaveBalances.find((b) => b.employeeId === request.employeeId && b.type === request.type);
+            const conflictCount = mine.filter(
+              (o) => o.id !== request.id && o.employeeId !== request.employeeId &&
+                (o.status === "Approved" || o.status === "Pending") &&
+                rangesOverlap(request.startDate, request.endDate, o.startDate, o.endDate),
+            ).length;
+            return {
+              request: { ...request }, employeeName: emp?.name ?? "Unknown", employeeDept: emp?.department ?? "",
+              remaining: bal ? bal.entitlement - bal.used : 0, entitlement: bal?.entitlement ?? 0, conflictCount,
+            };
+          }),
+        );
+      },
       listAll: () => {
         const by = empById();
         return delay(
@@ -77,11 +111,33 @@ export function createMockApi(): ApiClient {
         req.status = "Approved";
         return delay({ ...req });
       },
-      reject: async (id) => {
+      reject: async (id, note) => {
         const req = db.leaveRequests.find((r) => r.id === id);
         if (!req) throw new Error("Not found");
         req.status = "Rejected";
+        if (note) req.note = note;
         return delay({ ...req });
+      },
+    },
+
+    team: {
+      members: (managerId) => delay(db.employees.filter((e) => e.managerId === managerId).map((e) => ({ ...e }))),
+    },
+
+    reviews: {
+      listForReviewer: (reviewerId) => {
+        const reports = db.employees.filter((e) => e.managerId === reviewerId);
+        return delay(
+          reports.map((employee) => {
+            const past = db.reviews.filter((r) => r.employeeId === employee.id).sort((a, b) => b.cycle.localeCompare(a.cycle));
+            return { employee: { ...employee }, lastReview: past[0] ? { ...past[0] } : null };
+          }),
+        );
+      },
+      create: (input) => {
+        const review = { id: `rv${db.reviews.length + 1}-${Date.now()}`, status: "Submitted" as const, ...input };
+        db.reviews.push(review);
+        return delay({ ...review });
       },
     },
 
@@ -156,22 +212,8 @@ export function createMockApi(): ApiClient {
         attendance.set(employeeId, next);
         return delay({ ...next });
       },
-      listForToday: () => {
-        const rows = db.employees
-          .filter((e) => e.status === "Active")
-          .map((e, i) => {
-            const onLeave = db.outTodayIds.includes(e.id);
-            const live = attendance.get(e.id);
-            const checkIn = onLeave ? null : live?.checkedInAt ?? `09:${String((i % 12) + 1).padStart(2, "0")}`;
-            const checkOut = onLeave ? null : live?.checkedOutAt ?? null;
-            return {
-              employeeId: e.id, name: e.name, department: e.department,
-              status: (onLeave ? "On-leave" : "Present") as "Present" | "Absent" | "On-leave",
-              checkIn, checkOut, hours: hoursBetween(checkIn, checkOut),
-            };
-          });
-        return delay(rows);
-      },
+      listForToday: () => delay(buildAttendanceRows(db.employees)),
+      listForTeam: (managerId) => delay(buildAttendanceRows(db.employees.filter((e) => e.managerId === managerId))),
     },
 
     payroll: {

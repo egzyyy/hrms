@@ -30,7 +30,7 @@ export interface LeaveRequest {
   id: string; employeeId: string; type: LeaveType;
   startDate: string; endDate: string; days: number; reason: string;
   status: Extract<Status, "Pending" | "Approved" | "Rejected">;
-  approverId: string | null; appliedOn: string;
+  approverId: string | null; appliedOn: string; note?: string;
 }
 export interface LeaveBalance { employeeId: string; type: LeaveType; entitlement: number; used: number; }
 export interface Payslip { id: string; runId: string; employeeId: string; basePay: number; allowances: number; deductions: number; netPay: number; }
