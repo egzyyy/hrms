@@ -1,27 +1,41 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
 import { AuthProvider, useAuth } from "./AuthContext";
 import { RoleGuard } from "./RoleGuard";
-import { useEffect } from "react";
 
-function LoginAs({ role }: { role: "admin" | "manager" | "employee" }) {
-  const { setRole } = useAuth();
-  useEffect(() => { void setRole(role); }, [role, setRole]);
-  return null;
+// Mounts the guarded routes only once the employee session is established,
+// so the guard's first evaluation sees a logged-in employee (not the
+// logged-out state, which would redirect to /login and unmount).
+function Harness() {
+  const { session, setRole } = useAuth();
+  useEffect(() => {
+    void setRole("employee");
+  }, [setRole]);
+  if (!session) return <div>loading</div>;
+  return (
+    <MemoryRouter initialEntries={["/admin-only"]}>
+      <Routes>
+        <Route
+          path="/admin-only"
+          element={
+            <RoleGuard allow={["admin"]}>
+              <div>SECRET</div>
+            </RoleGuard>
+          }
+        />
+        <Route path="/dashboard" element={<div>DASH</div>} />
+      </Routes>
+    </MemoryRouter>
+  );
 }
 
 describe("RoleGuard", () => {
-  it("blocks a role that is not allowed", async () => {
+  it("redirects a logged-in employee away from an admin-only route", async () => {
     render(
       <AuthProvider>
-        <MemoryRouter initialEntries={["/admin-only"]}>
-          <LoginAs role="employee" />
-          <Routes>
-            <Route path="/admin-only" element={<RoleGuard allow={["admin"]}><div>SECRET</div></RoleGuard>} />
-            <Route path="/dashboard" element={<div>DASH</div>} />
-          </Routes>
-        </MemoryRouter>
+        <Harness />
       </AuthProvider>,
     );
     await waitFor(() => expect(screen.getByText("DASH")).toBeInTheDocument());
