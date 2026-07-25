@@ -41,3 +41,5 @@ export interface Review {
   ratings: Record<string, number>; strengths: string; improvements: string; comments: string;
   status: Extract<Status, "Submitted" | "Acknowledged">;
 }
+export interface Holiday { date: string; label: string; weekday: string; }
+export interface ActivityItem { id: string; text: string; when: string; }

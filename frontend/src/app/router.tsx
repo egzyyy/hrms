@@ -1,12 +1,8 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import { AppLayout } from "./AppLayout";
 import { LoginPage } from "./LoginPage";
-import { PageHeader } from "@/components/PageHeader";
 import { RoleGuard } from "@/lib/auth/RoleGuard";
-
-function DashboardPlaceholder() {
-  return <PageHeader title="Dashboard" breadcrumb="Home" />;
-}
+import { Dashboard } from "@/features/dashboard/Dashboard";
 
 export function AppRoutes() {
   return (
@@ -17,7 +13,7 @@ export function AppRoutes() {
           path="/dashboard"
           element={
             <RoleGuard allow={["admin", "manager", "employee"]}>
-              <DashboardPlaceholder />
+              <Dashboard />
             </RoleGuard>
           }
         />
