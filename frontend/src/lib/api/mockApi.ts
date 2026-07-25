@@ -47,7 +47,8 @@ export function createMockApi(): ApiClient {
       async login(email) {
         const acct = DEMO_ACCOUNTS.find((a) => a.email === email);
         if (!acct) throw new Error("Invalid credentials");
-        return delay({ email: acct.email, role: acct.role, employeeId: acct.employeeId });
+        const emp = db.employees.find((e) => e.id === acct.employeeId);
+        return delay({ email: acct.email, role: acct.role, employeeId: acct.employeeId, name: emp?.name ?? acct.email });
       },
     },
 

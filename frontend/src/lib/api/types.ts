@@ -3,7 +3,7 @@ import type {
   OnboardingTask, PayrollRun, LeavePolicy, Review,
 } from "@/lib/types";
 
-export interface Session { email: string; role: Role; employeeId: string; }
+export interface Session { email: string; role: Role; employeeId: string; name: string; }
 
 export interface DeptCount { department: string; count: number; }
 export interface OnboardingProgress { employeeId: string; name: string; title: string; done: number; total: number; pct: number; }

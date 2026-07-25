@@ -38,6 +38,7 @@ export function AppRoutes() {
         <Route path="/onboarding" element={<RoleGuard allow={["admin", "employee"]}><RoleView admin={<OnboardingPage />} title="Onboarding" /></RoleGuard>} />
         <Route path="/profile" element={<RoleGuard allow={["employee"]}><ComingSoon title="My Profile" /></RoleGuard>} />
         <Route path="/payslips" element={<RoleGuard allow={["employee"]}><ComingSoon title="My Payslips" /></RoleGuard>} />
+        <Route path="/help" element={<RoleGuard allow={["admin", "manager", "employee"]}><ComingSoon title="Help Center" /></RoleGuard>} />
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
