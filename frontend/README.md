@@ -1,32 +1,21 @@
-# React + TypeScript + Vite
+# HRMS Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend for the Human Resources Management System.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [Vite](https://vitejs.dev/) — build tooling and dev server
+- [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) (strict mode)
+- [Tailwind CSS](https://tailwindcss.com/) — styling
+- A mock API layer (`src/lib/api`) backed by seed data, used until the real backend is wired up
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install       # install dependencies
+npm run dev        # start the dev server
+npm test           # run the test suite (Vitest)
+npm run build       # type-check and produce a production build
+npm run lint        # run oxlint (warnings fail the build)
+npm run typecheck   # run the TypeScript compiler in check-only mode
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

@@ -1,7 +1,7 @@
-import { statusVariant, type Status } from "@/lib/types";
+import { statusVariant, type Status, type StatusVariant } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const STYLES: Record<string, string> = {
+const STYLES: Record<StatusVariant, string> = {
   success: "bg-success-bg text-success",
   warning: "bg-warning-bg text-warning",
   danger: "bg-danger-bg text-danger",
