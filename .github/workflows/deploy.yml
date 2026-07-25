@@ -1,0 +1,9 @@
+name: Deploy
+on:
+  workflow_dispatch:
+# TODO: fill in once a host is chosen (e.g. static host for frontend, container host for the Go API).
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "TODO: build image and deploy frontend + backend"
