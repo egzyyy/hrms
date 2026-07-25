@@ -6,7 +6,7 @@
 
 **Architecture:** Vite + React + TypeScript single-page app. Every screen talks to a typed `api` interface with a swappable mock implementation reading from in-memory seed data. A React auth context holds the current role and drives both navigation and `RoleGuard`-protected routes. Tailwind is configured from the Stitch design tokens and shadcn/ui primitives are wrapped into HRMS-specific components.
 
-**Tech Stack:** Vite, React 18, TypeScript, Tailwind CSS, shadcn/ui, React Router, TanStack Query, Vitest, React Testing Library, GitHub Actions.
+**Tech Stack:** Vite, React 19, TypeScript, Tailwind CSS (v3), shadcn/ui, React Router, TanStack Query, Vitest, React Testing Library, GitHub Actions. (The scaffold pulled the current-latest majors — React 19, TS 6, Vite 8, Vitest 4; module plans should target React 19 idioms.)
 
 ## Global Constraints
 
