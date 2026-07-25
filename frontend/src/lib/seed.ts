@@ -1,13 +1,13 @@
 import type {
   Employee, LeaveRequest, LeaveBalance, PayrollRun, Payslip,
-  OnboardingTask, Review, Role, Holiday, ActivityItem,
+  OnboardingTask, Review, Role, Holiday, ActivityItem, LeavePolicy,
 } from "./types";
 
 export interface SeedData {
   employees: Employee[]; leaveRequests: LeaveRequest[]; leaveBalances: LeaveBalance[];
   payrollRuns: PayrollRun[]; payslips: Payslip[]; onboardingTasks: OnboardingTask[];
   reviews: Review[]; holidays: Holiday[]; activity: ActivityItem[];
-  outTodayIds: string[];
+  leavePolicies: LeavePolicy[]; outTodayIds: string[];
 }
 
 export const DEMO_ACCOUNTS: { email: string; role: Role; employeeId: string }[] = [
@@ -131,11 +131,17 @@ export function createSeed(): SeedData {
     { id: "ac4", text: "Elena Gomez submitted a leave request.", when: "Yesterday, 11:02 AM" },
   ];
 
+  const leavePolicies: LeavePolicy[] = [
+    { type: "Annual", entitlement: 16 },
+    { type: "Sick", entitlement: 10 },
+    { type: "Unpaid", entitlement: 0 },
+  ];
+
   // ~9% of the roster is out today (leave/absent) → drives the "Present Today" KPI.
   const outTodayIds = ["e5", "e8", "e20", "e33"];
 
   return {
     employees, leaveRequests, leaveBalances, payrollRuns, payslips, onboardingTasks,
-    reviews, holidays, activity, outTodayIds,
+    reviews, holidays, activity, leavePolicies, outTodayIds,
   };
 }

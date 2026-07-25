@@ -1,4 +1,7 @@
-import type { Employee, LeaveRequest, LeaveType, Holiday, ActivityItem, Role } from "@/lib/types";
+import type {
+  Employee, LeaveRequest, LeaveType, Holiday, ActivityItem, Role,
+  OnboardingTask, PayrollRun, LeavePolicy,
+} from "@/lib/types";
 
 export interface Session { email: string; role: Role; employeeId: string; }
 
@@ -30,11 +33,32 @@ export interface SelfDashboardData {
   holidays: Holiday[];
 }
 
+/** Fields an admin supplies to create or edit an employee. */
+export interface EmployeeInput {
+  name: string; email: string; phone: string; department: string; title: string;
+  managerId: string | null; startDate: string; baseSalary: number; role: Role;
+}
+
+export interface LeaveWithEmployee { request: LeaveRequest; employeeName: string; employeeDept: string; }
+export interface AttendanceRow {
+  employeeId: string; name: string; department: string;
+  status: "Present" | "Absent" | "On-leave"; checkIn: string | null; checkOut: string | null; hours: number;
+}
+export interface PayrollRow { employeeId: string; name: string; base: number; allowances: number; deductions: number; net: number; }
+export interface PayrollDraft { period: string; rows: PayrollRow[]; totalCost: number; alreadyRun: boolean; }
+
 export interface ApiClient {
   auth: { login(email: string): Promise<Session> };
-  employees: { list(): Promise<Employee[]> };
+  employees: {
+    list(): Promise<Employee[]>;
+    get(id: string): Promise<Employee | undefined>;
+    create(input: EmployeeInput): Promise<Employee>;
+    update(id: string, input: Partial<EmployeeInput>): Promise<Employee>;
+    deactivate(id: string): Promise<Employee>;
+  };
   leave: {
     listForApprover(approverId: string): Promise<LeaveRequest[]>;
+    listAll(): Promise<LeaveWithEmployee[]>;
     approve(id: string): Promise<LeaveRequest>;
     reject(id: string): Promise<LeaveRequest>;
   };
@@ -46,5 +70,20 @@ export interface ApiClient {
     today(employeeId: string): Promise<AttendanceToday>;
     checkIn(employeeId: string): Promise<AttendanceToday>;
     checkOut(employeeId: string): Promise<AttendanceToday>;
+    listForToday(): Promise<AttendanceRow[]>;
+  };
+  payroll: {
+    draft(period: string): Promise<PayrollDraft>;
+    history(): Promise<PayrollRun[]>;
+    run(period: string): Promise<PayrollRun>;
+  };
+  onboarding: {
+    newHires(): Promise<OnboardingProgress[]>;
+    tasksFor(employeeId: string): Promise<OnboardingTask[]>;
+    toggleTask(taskId: string): Promise<OnboardingTask>;
+  };
+  policies: {
+    list(): Promise<LeavePolicy[]>;
+    update(type: LeaveType, entitlement: number): Promise<LeavePolicy>;
   };
 }

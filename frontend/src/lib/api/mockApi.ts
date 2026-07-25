@@ -1,4 +1,5 @@
 import { createSeed, DEMO_ACCOUNTS } from "@/lib/seed";
+import type { Employee } from "@/lib/types";
 import type { ApiClient, AttendanceToday } from "./types";
 
 const delay = <T>(value: T, ms = 200): Promise<T> =>
@@ -8,8 +9,19 @@ function nowTime(): string {
   return new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 }
 
+function hoursBetween(a: string | null, b: string | null): number {
+  if (!a || !b) return 0;
+  const [ah, am] = a.split(":").map(Number);
+  const [bh, bm] = b.split(":").map(Number);
+  return Math.max(0, Math.round(((bh * 60 + bm - (ah * 60 + am)) / 60) * 10) / 10);
+}
+
+const ALLOWANCE = 500;
+const deductionsFor = (base: number) => Math.round(base * 0.11);
+
 export function createMockApi(): ApiClient {
   const db = createSeed();
+  const empById = () => new Map(db.employees.map((e) => [e.id, e]));
   // Per-session attendance state, keyed by employee id. Empty = not checked in.
   const attendance = new Map<string, AttendanceToday>();
   const attendanceFor = (employeeId: string): AttendanceToday =>
@@ -23,12 +35,42 @@ export function createMockApi(): ApiClient {
         return delay({ email: acct.email, role: acct.role, employeeId: acct.employeeId });
       },
     },
+
     employees: {
       list: () => delay(db.employees.map((e) => ({ ...e }))),
+      get: (id) => delay(db.employees.find((e) => e.id === id) ? { ...db.employees.find((e) => e.id === id)! } : undefined),
+      create: (input) => {
+        const id = `e${db.employees.length + 1}-${Date.now()}`;
+        const emp: Employee = { id, status: "Active", ...input };
+        db.employees.push(emp);
+        return delay({ ...emp });
+      },
+      update: async (id, input) => {
+        const emp = db.employees.find((e) => e.id === id);
+        if (!emp) throw new Error("Not found");
+        Object.assign(emp, input);
+        return delay({ ...emp });
+      },
+      deactivate: async (id) => {
+        const emp = db.employees.find((e) => e.id === id);
+        if (!emp) throw new Error("Not found");
+        emp.status = "Inactive";
+        return delay({ ...emp });
+      },
     },
+
     leave: {
       listForApprover: (approverId) =>
         delay(db.leaveRequests.filter((r) => r.approverId === approverId).map((r) => ({ ...r }))),
+      listAll: () => {
+        const by = empById();
+        return delay(
+          db.leaveRequests.map((request) => {
+            const emp = by.get(request.employeeId);
+            return { request: { ...request }, employeeName: emp?.name ?? "Unknown", employeeDept: emp?.department ?? "" };
+          }),
+        );
+      },
       approve: async (id) => {
         const req = db.leaveRequests.find((r) => r.id === id);
         if (!req) throw new Error("Not found");
@@ -42,6 +84,7 @@ export function createMockApi(): ApiClient {
         return delay({ ...req });
       },
     },
+
     dashboard: {
       admin: () => {
         const active = db.employees.filter((e) => e.status === "Active");
@@ -54,33 +97,15 @@ export function createMockApi(): ApiClient {
         const present = active.filter((e) => !db.outTodayIds.includes(e.id)).length;
         const presentTodayPct = active.length ? Math.round((present / active.length) * 100) : 0;
 
-        const empById = new Map(db.employees.map((e) => [e.id, e]));
+        const by = empById();
         const pending = db.leaveRequests.filter((r) => r.status === "Pending");
         const pendingLeave = pending.slice(0, 5).map((request) => {
-          const emp = empById.get(request.employeeId);
+          const emp = by.get(request.employeeId);
           return { request: { ...request }, employeeName: emp?.name ?? "Unknown", employeeDept: emp?.department ?? "" };
         });
 
-        const byEmp = new Map<string, { done: number; total: number }>();
-        for (const t of db.onboardingTasks) {
-          const cur = byEmp.get(t.employeeId) ?? { done: 0, total: 0 };
-          cur.total += 1;
-          if (t.done) cur.done += 1;
-          byEmp.set(t.employeeId, cur);
-        }
-        const onboarding = [...byEmp.entries()]
-          .map(([employeeId, { done, total }]) => {
-            const emp = empById.get(employeeId);
-            return {
-              employeeId, name: emp?.name ?? "Unknown", title: emp?.title ?? "",
-              done, total, pct: total ? Math.round((done / total) * 100) : 0,
-            };
-          })
-          .sort((a, b) => b.pct - a.pct);
-
-        const lastPayrollCost = db.payrollRuns.length
-          ? db.payrollRuns[db.payrollRuns.length - 1].totalCost
-          : 0;
+        const onboarding = onboardingProgress(db, by);
+        const lastPayrollCost = db.payrollRuns.length ? db.payrollRuns[db.payrollRuns.length - 1].totalCost : 0;
 
         return delay({
           totalEmployees: active.length,
@@ -116,6 +141,7 @@ export function createMockApi(): ApiClient {
         });
       },
     },
+
     attendance: {
       today: (employeeId) => delay({ ...attendanceFor(employeeId) }),
       checkIn: (employeeId) => {
@@ -130,6 +156,88 @@ export function createMockApi(): ApiClient {
         attendance.set(employeeId, next);
         return delay({ ...next });
       },
+      listForToday: () => {
+        const rows = db.employees
+          .filter((e) => e.status === "Active")
+          .map((e, i) => {
+            const onLeave = db.outTodayIds.includes(e.id);
+            const live = attendance.get(e.id);
+            const checkIn = onLeave ? null : live?.checkedInAt ?? `09:${String((i % 12) + 1).padStart(2, "0")}`;
+            const checkOut = onLeave ? null : live?.checkedOutAt ?? null;
+            return {
+              employeeId: e.id, name: e.name, department: e.department,
+              status: (onLeave ? "On-leave" : "Present") as "Present" | "Absent" | "On-leave",
+              checkIn, checkOut, hours: hoursBetween(checkIn, checkOut),
+            };
+          });
+        return delay(rows);
+      },
+    },
+
+    payroll: {
+      draft: (period) => {
+        const rows = db.employees
+          .filter((e) => e.status === "Active")
+          .map((e) => ({
+            employeeId: e.id, name: e.name, base: e.baseSalary, allowances: ALLOWANCE,
+            deductions: deductionsFor(e.baseSalary), net: e.baseSalary + ALLOWANCE - deductionsFor(e.baseSalary),
+          }));
+        const totalCost = rows.reduce((s, r) => s + r.base + r.allowances, 0);
+        return delay({ period, rows, totalCost, alreadyRun: db.payrollRuns.some((r) => r.period === period) });
+      },
+      history: () => delay(db.payrollRuns.map((r) => ({ ...r })).sort((a, b) => b.period.localeCompare(a.period))),
+      run: async (period) => {
+        if (db.payrollRuns.some((r) => r.period === period)) throw new Error("Payroll already run for this period");
+        const active = db.employees.filter((e) => e.status === "Active");
+        const totalCost = active.reduce((s, e) => s + e.baseSalary + ALLOWANCE, 0);
+        const run = {
+          id: `pr${db.payrollRuns.length + 1}`, period,
+          runDate: new Date().toISOString().slice(0, 10), headcount: active.length,
+          totalCost, status: "Completed" as const,
+        };
+        db.payrollRuns.push(run);
+        return delay({ ...run });
+      },
+    },
+
+    onboarding: {
+      newHires: () => delay(onboardingProgress(db, empById())),
+      tasksFor: (employeeId) => delay(db.onboardingTasks.filter((t) => t.employeeId === employeeId).map((t) => ({ ...t }))),
+      toggleTask: async (taskId) => {
+        const task = db.onboardingTasks.find((t) => t.id === taskId);
+        if (!task) throw new Error("Not found");
+        task.done = !task.done;
+        return delay({ ...task });
+      },
+    },
+
+    policies: {
+      list: () => delay(db.leavePolicies.map((p) => ({ ...p }))),
+      update: async (type, entitlement) => {
+        const p = db.leavePolicies.find((x) => x.type === type);
+        if (!p) throw new Error("Not found");
+        p.entitlement = entitlement;
+        return delay({ ...p });
+      },
     },
   };
+}
+
+function onboardingProgress(db: ReturnType<typeof createSeed>, by: Map<string, Employee>) {
+  const byEmp = new Map<string, { done: number; total: number }>();
+  for (const t of db.onboardingTasks) {
+    const cur = byEmp.get(t.employeeId) ?? { done: 0, total: 0 };
+    cur.total += 1;
+    if (t.done) cur.done += 1;
+    byEmp.set(t.employeeId, cur);
+  }
+  return [...byEmp.entries()]
+    .map(([employeeId, { done, total }]) => {
+      const emp = by.get(employeeId);
+      return {
+        employeeId, name: emp?.name ?? "Unknown", title: emp?.title ?? "",
+        done, total, pct: total ? Math.round((done / total) * 100) : 0,
+      };
+    })
+    .sort((a, b) => b.pct - a.pct);
 }

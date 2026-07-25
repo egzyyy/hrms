@@ -5,3 +5,9 @@
 
 body { @apply bg-background text-text-primary font-sans; }
 :focus-visible { @apply outline-none ring-2 ring-primary ring-offset-2; }
+
+@layer components {
+  .field {
+    @apply h-10 w-full rounded-control border border-border px-3 text-sm;
+  }
+}

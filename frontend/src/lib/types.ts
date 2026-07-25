@@ -43,3 +43,4 @@ export interface Review {
 }
 export interface Holiday { date: string; label: string; weekday: string; }
 export interface ActivityItem { id: string; text: string; when: string; }
+export interface LeavePolicy { type: LeaveType; entitlement: number; }
