@@ -4,6 +4,7 @@ import (
 	"context"
 	"log"
 	"net/http"
+	"time"
 
 	"hrms/backend/internal/config"
 	"hrms/backend/internal/db"
@@ -25,7 +26,12 @@ func main() {
 	}
 	defer pool.Close()
 
-	r := server.NewRouter(pool, cfg.JWTSecret)
+	tz, err := time.LoadLocation(cfg.AppTZ)
+	if err != nil {
+		log.Fatalf("invalid APP_TZ %q: %v", cfg.AppTZ, err)
+	}
+
+	r := server.NewRouter(pool, cfg.JWTSecret, tz)
 	log.Printf("listening on :%s", cfg.Port)
 	if err := http.ListenAndServe(":"+cfg.Port, r); err != nil {
 		log.Fatal(err)

@@ -38,8 +38,8 @@ SELECT * FROM leave_balances WHERE employee_id = $1 AND type = $2;
 
 -- name: AddUsedLeaveDays :one
 UPDATE leave_balances
-SET used = LEAST(entitlement, used + $3)
-WHERE employee_id = $1 AND type = $2
+SET used = LEAST(entitlement, used + sqlc.arg(days))
+WHERE employee_id = sqlc.arg(employee_id) AND type = sqlc.arg(type)
 RETURNING *;
 
 -- name: ListLeavePolicies :many

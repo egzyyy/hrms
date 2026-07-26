@@ -18,3 +18,9 @@ RETURNING *;
 
 -- name: DeactivateEmployee :one
 UPDATE employees SET status = 'Inactive' WHERE id = $1 RETURNING *;
+
+-- name: ListEmployeesByManager :many
+SELECT * FROM employees WHERE manager_id = $1 ORDER BY name;
+
+-- name: GetFirstAdmin :one
+SELECT * FROM employees WHERE role = 'admin' ORDER BY start_date, id LIMIT 1;

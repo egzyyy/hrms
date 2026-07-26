@@ -110,12 +110,73 @@ func (q *Queries) GetEmployee(ctx context.Context, id uuid.UUID) (Employee, erro
 	return i, err
 }
 
+const getFirstAdmin = `-- name: GetFirstAdmin :one
+SELECT id, name, email, phone, department, title, manager_id, start_date, status, base_salary, role, attendance_rate FROM employees WHERE role = 'admin' ORDER BY start_date, id LIMIT 1
+`
+
+func (q *Queries) GetFirstAdmin(ctx context.Context) (Employee, error) {
+	row := q.db.QueryRow(ctx, getFirstAdmin)
+	var i Employee
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.Email,
+		&i.Phone,
+		&i.Department,
+		&i.Title,
+		&i.ManagerID,
+		&i.StartDate,
+		&i.Status,
+		&i.BaseSalary,
+		&i.Role,
+		&i.AttendanceRate,
+	)
+	return i, err
+}
+
 const listEmployees = `-- name: ListEmployees :many
 SELECT id, name, email, phone, department, title, manager_id, start_date, status, base_salary, role, attendance_rate FROM employees ORDER BY name
 `
 
 func (q *Queries) ListEmployees(ctx context.Context) ([]Employee, error) {
 	rows, err := q.db.Query(ctx, listEmployees)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []Employee
+	for rows.Next() {
+		var i Employee
+		if err := rows.Scan(
+			&i.ID,
+			&i.Name,
+			&i.Email,
+			&i.Phone,
+			&i.Department,
+			&i.Title,
+			&i.ManagerID,
+			&i.StartDate,
+			&i.Status,
+			&i.BaseSalary,
+			&i.Role,
+			&i.AttendanceRate,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listEmployeesByManager = `-- name: ListEmployeesByManager :many
+SELECT id, name, email, phone, department, title, manager_id, start_date, status, base_salary, role, attendance_rate FROM employees WHERE manager_id = $1 ORDER BY name
+`
+
+func (q *Queries) ListEmployeesByManager(ctx context.Context, managerID *uuid.UUID) ([]Employee, error) {
+	rows, err := q.db.Query(ctx, listEmployeesByManager, managerID)
 	if err != nil {
 		return nil, err
 	}

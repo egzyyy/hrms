@@ -6,6 +6,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/require"
 
@@ -25,7 +26,7 @@ func newTestServer(t *testing.T) *httptest.Server {
 	t.Cleanup(pool.Close)
 	require.NoError(t, seed.Run(ctx, pool))
 
-	srv := httptest.NewServer(server.NewRouter(pool, "test-secret"))
+	srv := httptest.NewServer(server.NewRouter(pool, "test-secret", time.UTC))
 	t.Cleanup(srv.Close)
 	return srv
 }

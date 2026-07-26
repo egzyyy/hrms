@@ -14,19 +14,19 @@ import (
 
 const addUsedLeaveDays = `-- name: AddUsedLeaveDays :one
 UPDATE leave_balances
-SET used = LEAST(entitlement, used + $3)
-WHERE employee_id = $1 AND type = $2
+SET used = LEAST(entitlement, used + $1)
+WHERE employee_id = $2 AND type = $3
 RETURNING employee_id, type, entitlement, used
 `
 
 type AddUsedLeaveDaysParams struct {
+	Days       int32
 	EmployeeID uuid.UUID
 	Type       string
-	Used       int32
 }
 
 func (q *Queries) AddUsedLeaveDays(ctx context.Context, arg AddUsedLeaveDaysParams) (LeaveBalance, error) {
-	row := q.db.QueryRow(ctx, addUsedLeaveDays, arg.EmployeeID, arg.Type, arg.Used)
+	row := q.db.QueryRow(ctx, addUsedLeaveDays, arg.Days, arg.EmployeeID, arg.Type)
 	var i LeaveBalance
 	err := row.Scan(
 		&i.EmployeeID,
