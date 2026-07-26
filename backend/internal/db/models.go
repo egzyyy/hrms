@@ -25,6 +25,32 @@ type Employee struct {
 	AttendanceRate int32
 }
 
+type LeaveBalance struct {
+	EmployeeID  uuid.UUID
+	Type        string
+	Entitlement int32
+	Used        int32
+}
+
+type LeavePolicy struct {
+	Type        string
+	Entitlement int32
+}
+
+type LeaveRequest struct {
+	ID         uuid.UUID
+	EmployeeID uuid.UUID
+	Type       string
+	StartDate  time.Time
+	EndDate    time.Time
+	Days       int32
+	Reason     string
+	Status     string
+	ApproverID *uuid.UUID
+	AppliedOn  time.Time
+	Note       *string
+}
+
 type User struct {
 	ID           uuid.UUID
 	Email        string

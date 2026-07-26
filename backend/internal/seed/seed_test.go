@@ -36,4 +36,22 @@ func TestSeed_PopulatesRoster(t *testing.T) {
 	again, err := q.ListEmployees(ctx)
 	require.NoError(t, err)
 	require.Len(t, again, 48)
+
+	// Re-fetch: the second seed truncated and re-inserted with fresh UUIDs,
+	// so the id captured earlier is stale.
+	adminAfter, err := q.GetAuthByEmail(ctx, "admin@hrms.demo")
+	require.NoError(t, err)
+
+	// Leave data seeded correctly.
+	policies, err := q.ListLeavePolicies(ctx)
+	require.NoError(t, err)
+	require.Len(t, policies, 3)
+
+	balances, err := q.MyLeaveBalances(ctx, adminAfter.EmployeeID)
+	require.NoError(t, err)
+	require.Len(t, balances, 3) // Annual, Sick, Unpaid
+
+	all, err := q.ListAllLeaveRequests(ctx)
+	require.NoError(t, err)
+	require.Len(t, all, 7)
 }

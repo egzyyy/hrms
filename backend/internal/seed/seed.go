@@ -20,7 +20,7 @@ type demoAccount struct {
 
 // Run wipes employees/users and inserts the demo dataset. Idempotent.
 func Run(ctx context.Context, pool *pgxpool.Pool) error {
-	if _, err := pool.Exec(ctx, `TRUNCATE users, employees RESTART IDENTITY CASCADE`); err != nil {
+	if _, err := pool.Exec(ctx, `TRUNCATE users, employees, leave_requests, leave_balances, leave_policies RESTART IDENTITY CASCADE`); err != nil {
 		return err
 	}
 	q := db.New(pool)
@@ -128,5 +128,67 @@ func Run(ctx context.Context, pool *pgxpool.Pool) error {
 			return err
 		}
 	}
+
+	// Leave policies (company-wide entitlements).
+	for _, p := range []struct {
+		typ         string
+		entitlement int32
+	}{{"Annual", 16}, {"Sick", 10}, {"Unpaid", 0}} {
+		if _, err := q.UpsertLeavePolicy(ctx, db.UpsertLeavePolicyParams{Type: p.typ, Entitlement: p.entitlement}); err != nil {
+			return err
+		}
+	}
+
+	// Leave balances: every employee gets the standard entitlements.
+	for _, id := range keyToID {
+		for _, b := range []struct {
+			typ               string
+			entitlement, used int32
+		}{{"Annual", 16, 4}, {"Sick", 10, 2}, {"Unpaid", 0, 0}} {
+			if err := q.UpsertLeaveBalance(ctx, db.UpsertLeaveBalanceParams{
+				EmployeeID: id, Type: b.typ, Entitlement: b.entitlement, Used: b.used,
+			}); err != nil {
+				return err
+			}
+		}
+	}
+
+	// Seeded leave requests in mixed states (mirrors the frontend seed).
+	reqs := []struct {
+		empKey, typ, start, end          string
+		days                             int32
+		reason, status, apprKey, applied string
+	}{
+		{"e3", "Annual", "2026-08-03", "2026-08-05", 3, "Family trip", "Pending", "e2", "2026-07-20"},
+		{"e4", "Sick", "2026-07-10", "2026-07-10", 1, "Flu", "Approved", "e2", "2026-07-09"},
+		{"e5", "Annual", "2026-07-28", "2026-07-30", 3, "Personal", "Pending", "e1", "2026-07-22"},
+		{"e8", "Annual", "2026-08-01", "2026-08-01", 1, "Errand", "Pending", "e1", "2026-07-23"},
+		{"e20", "Sick", "2026-08-04", "2026-08-06", 3, "Medical", "Pending", "e1", "2026-07-24"},
+		{"e3", "Sick", "2026-06-02", "2026-06-03", 2, "Cold", "Approved", "e2", "2026-06-01"},
+		{"e3", "Annual", "2026-05-20", "2026-05-25", 6, "Vacation", "Approved", "e2", "2026-05-10"},
+	}
+	for _, rq := range reqs {
+		apprID := keyToID[rq.apprKey]
+		created, err := q.CreateLeaveRequest(ctx, db.CreateLeaveRequestParams{
+			EmployeeID: keyToID[rq.empKey], Type: rq.typ,
+			StartDate: mustDate(rq.start), EndDate: mustDate(rq.end), Days: rq.days,
+			Reason: rq.reason, ApproverID: &apprID, AppliedOn: mustDate(rq.applied),
+		})
+		if err != nil {
+			return err
+		}
+		if rq.status != "Pending" {
+			if _, err := q.SetLeaveRequestStatus(ctx, db.SetLeaveRequestStatusParams{
+				ID: created.ID, Status: rq.status, Note: nil,
+			}); err != nil {
+				return err
+			}
+		}
+	}
 	return nil
+}
+
+func mustDate(s string) time.Time {
+	t, _ := time.Parse("2006-01-02", s)
+	return t
 }
