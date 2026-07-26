@@ -2,11 +2,11 @@ import { describe, it, expect } from "vitest";
 import { navForRole } from "./nav";
 
 describe("navForRole", () => {
-  it("caps every role at 7 items and gives each a non-empty menu", () => {
+  it("caps every role at 8 items and gives each a non-empty menu", () => {
     for (const role of ["admin", "manager", "employee"] as const) {
       const items = navForRole(role);
       expect(items.length).toBeGreaterThan(0);
-      expect(items.length).toBeLessThanOrEqual(7);
+      expect(items.length).toBeLessThanOrEqual(8);
     }
   });
 

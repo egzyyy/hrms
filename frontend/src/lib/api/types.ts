@@ -51,6 +51,14 @@ export interface ReviewInput {
 }
 export interface LeaveRequestInput { employeeId: string; type: LeaveType; startDate: string; endDate: string; reason: string; }
 export interface AttendanceDay { date: string; status: "Present" | "Absent" | "On-leave" | "Weekend"; hours: number; }
+
+export type PerformanceRating = "Good" | "Average" | "Needs attention";
+export interface PerformanceRecord {
+  employeeId: string; name: string; department: string; title: string;
+  attendanceScore: number; workScore: number; overallScore: number;
+  rating: PerformanceRating; hasManagerReport: boolean; flagged: boolean; managerComment: string;
+}
+export interface PerformanceDetail extends PerformanceRecord { reviews: Review[]; recommendation: string; }
 export interface AttendanceRow {
   employeeId: string; name: string; department: string;
   status: "Present" | "Absent" | "On-leave"; checkIn: string | null; checkOut: string | null; hours: number;
@@ -114,6 +122,10 @@ export interface ApiClient {
   policies: {
     list(): Promise<LeavePolicy[]>;
     update(type: LeaveType, entitlement: number): Promise<LeavePolicy>;
+  };
+  performance: {
+    list(): Promise<PerformanceRecord[]>;
+    get(employeeId: string): Promise<PerformanceDetail | undefined>;
   };
   notifications: {
     list(role: Role, employeeId: string): Promise<Notification[]>;

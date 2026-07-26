@@ -10,6 +10,7 @@ const NAV: Record<Role, NavItem[]> = {
     { label: "Attendance", path: "/attendance", icon: "clock" },
     { label: "Payroll", path: "/payroll", icon: "wallet" },
     { label: "Onboarding", path: "/onboarding", icon: "clipboard-check" },
+    { label: "Performance", path: "/performance", icon: "trending-up" },
     { label: "Settings", path: "/settings", icon: "settings" },
   ],
   manager: [

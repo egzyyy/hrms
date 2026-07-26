@@ -7,7 +7,7 @@ export interface SeedData {
   employees: Employee[]; leaveRequests: LeaveRequest[]; leaveBalances: LeaveBalance[];
   payrollRuns: PayrollRun[]; payslips: Payslip[]; onboardingTasks: OnboardingTask[];
   reviews: Review[]; holidays: Holiday[]; activity: ActivityItem[];
-  leavePolicies: LeavePolicy[]; outTodayIds: string[];
+  leavePolicies: LeavePolicy[]; attendanceRates: Record<string, number>; outTodayIds: string[];
 }
 
 export const DEMO_ACCOUNTS: { email: string; role: Role; employeeId: string }[] = [
@@ -115,7 +115,12 @@ export function createSeed(): SeedData {
 
   const reviews: Review[] = [
     { id: "rv1", employeeId: "e3", reviewerId: "e2", cycle: "2026-H1", ratings: { Quality: 4, Communication: 4, Ownership: 5 }, strengths: "Reliable and thorough.", improvements: "Speak up more in planning.", comments: "Strong half.", status: "Submitted" },
+    { id: "rv2", employeeId: "e4", reviewerId: "e2", cycle: "2026-H1", ratings: { Quality: 2, Communication: 2, Ownership: 3 }, strengths: "Handles core tasks when present.", improvements: "Missed deadlines; needs to raise code quality and communicate blockers early.", comments: "Performance below expectations this cycle — needs close support.", status: "Submitted" },
+    { id: "rv3", employeeId: "e10", reviewerId: "e2", cycle: "2026-H1", ratings: { Quality: 3, Communication: 2, Ownership: 3 }, strengths: "Willing to learn.", improvements: "Attendance and responsiveness need to improve.", comments: "Still ramping up; watch attendance.", status: "Submitted" },
   ];
+
+  // Attendance reliability per employee (0-100). Unlisted employees default to a strong rate.
+  const attendanceRates: Record<string, number> = { e4: 66, e10: 74, e5: 83, e20: 88, e3: 97 };
 
   const holidays: Holiday[] = [
     { date: "2026-08-31", label: "National Day", weekday: "Monday" },
@@ -142,6 +147,6 @@ export function createSeed(): SeedData {
 
   return {
     employees, leaveRequests, leaveBalances, payrollRuns, payslips, onboardingTasks,
-    reviews, holidays, activity, leavePolicies, outTodayIds,
+    reviews, holidays, activity, leavePolicies, attendanceRates, outTodayIds,
   };
 }

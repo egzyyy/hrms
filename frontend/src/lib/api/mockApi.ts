@@ -1,6 +1,6 @@
 import { createSeed, DEMO_ACCOUNTS } from "@/lib/seed";
 import type { Employee } from "@/lib/types";
-import type { ApiClient, AttendanceToday } from "./types";
+import type { ApiClient, AttendanceToday, PerformanceRecord, PerformanceRating } from "./types";
 
 const delay = <T>(value: T, ms = 200): Promise<T> =>
   new Promise((resolve) => setTimeout(() => resolve(value), ms));
@@ -327,6 +327,21 @@ export function createMockApi(): ApiClient {
       },
     },
 
+    performance: {
+      list: () => delay(computePerformance(db)),
+      get: (employeeId) => {
+        const record = computePerformance(db).find((p) => p.employeeId === employeeId);
+        if (!record) return delay(undefined);
+        const reviews = db.reviews.filter((r) => r.employeeId === employeeId).map((r) => ({ ...r }));
+        const recommendation = record.flagged
+          ? "Schedule a 1:1. Address attendance and the concerns in the manager's review; agree on a short improvement plan and review next month."
+          : record.rating === "Average"
+            ? "On track with room to grow — set a stretch goal and check in next cycle."
+            : "Performing well — recognise the contribution and keep growing responsibilities.";
+        return delay({ ...record, reviews, recommendation });
+      },
+    },
+
     notifications: {
       list: (role, employeeId) => {
         const out: { id: string; text: string; when: string; unread: boolean }[] = [];
@@ -335,6 +350,9 @@ export function createMockApi(): ApiClient {
           const onboarding = new Set(db.onboardingTasks.filter((t) => !t.done).map((t) => t.employeeId)).size;
           if (pending) out.push({ id: "n-a1", text: `${pending} leave request(s) awaiting review`, when: "just now", unread: true });
           if (onboarding) out.push({ id: "n-a2", text: `${onboarding} new hire(s) still onboarding`, when: "1h ago", unread: true });
+          for (const p of computePerformance(db).filter((p) => p.flagged && p.hasManagerReport)) {
+            out.push({ id: `n-perf-${p.employeeId}`, text: `${p.name}'s performance needs attention (manager review)`, when: "today", unread: true });
+          }
           out.push({ id: "n-a3", text: "Payroll for 2026-07 is ready to run", when: "Today", unread: false });
         } else if (role === "manager") {
           const myPending = db.leaveRequests.filter((r) => r.approverId === employeeId && r.status === "Pending").length;
@@ -354,6 +372,27 @@ export function createMockApi(): ApiClient {
       },
     },
   };
+}
+
+function computePerformance(db: ReturnType<typeof createSeed>): PerformanceRecord[] {
+  return db.employees
+    .filter((e) => e.status === "Active")
+    .map((e) => {
+      const revs = db.reviews.filter((r) => r.employeeId === e.id);
+      const ratingVals = revs.flatMap((r) => Object.values(r.ratings));
+      const workScore = ratingVals.length ? Math.round((ratingVals.reduce((s, n) => s + n, 0) / ratingVals.length) * 20) : 72;
+      const attendanceScore = db.attendanceRates[e.id] ?? 96;
+      const overallScore = Math.round(0.5 * attendanceScore + 0.5 * workScore);
+      const rating: PerformanceRating = overallScore >= 75 ? "Good" : overallScore >= 62 ? "Average" : "Needs attention";
+      const latest = revs.slice().sort((a, b) => b.cycle.localeCompare(a.cycle))[0];
+      return {
+        employeeId: e.id, name: e.name, department: e.department, title: e.title,
+        attendanceScore, workScore, overallScore, rating,
+        hasManagerReport: revs.length > 0, flagged: rating === "Needs attention",
+        managerComment: latest?.comments ?? "",
+      };
+    })
+    .sort((a, b) => a.overallScore - b.overallScore);
 }
 
 function onboardingProgress(db: ReturnType<typeof createSeed>, by: Map<string, Employee>) {
