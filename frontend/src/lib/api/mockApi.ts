@@ -241,6 +241,16 @@ export function createMockApi(): ApiClient {
         db.payrollRuns.push(run);
         return delay({ ...run });
       },
+      myPayslips: (employeeId) => {
+        const runPeriod = new Map(db.payrollRuns.map((r) => [r.id, r.period]));
+        return delay(
+          db.payslips.filter((p) => p.employeeId === employeeId).map((p) => ({
+            id: p.id, period: runPeriod.get(p.runId) ?? "—",
+            basePay: p.basePay, allowances: p.allowances, deductions: p.deductions,
+            netPay: p.netPay, gross: p.basePay + p.allowances,
+          })),
+        );
+      },
     },
 
     onboarding: {

@@ -14,9 +14,11 @@ const NAV: Record<Role, NavItem[]> = {
   ],
   manager: [
     { label: "Dashboard", path: "/dashboard", icon: "layout-dashboard" },
-    { label: "Leave Approvals", path: "/leave", icon: "calendar" },
-    { label: "Team Attendance", path: "/attendance", icon: "clock" },
-    { label: "Team Reviews", path: "/reviews", icon: "star" },
+    { label: "Directory", path: "/directory", icon: "users" },
+    { label: "Payroll", path: "/payroll", icon: "wallet" },
+    { label: "Time Off", path: "/leave", icon: "calendar" },
+    { label: "Performance", path: "/reviews", icon: "star" },
+    { label: "Settings", path: "/settings", icon: "settings" },
   ],
   employee: [
     { label: "Dashboard", path: "/dashboard", icon: "layout-dashboard" },

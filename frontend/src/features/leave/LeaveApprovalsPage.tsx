@@ -12,7 +12,7 @@ import { Button } from "@/components/Button";
 import { Modal } from "@/components/Modal";
 import { SkeletonLoader } from "@/components/SkeletonLoader";
 
-export function LeaveApprovalsPage() {
+export function LeaveApprovalsPage({ embedded = false }: { embedded?: boolean } = {}) {
   const { session } = useAuth();
   const approverId = session!.employeeId;
   const qc = useQueryClient();
@@ -35,7 +35,7 @@ export function LeaveApprovalsPage() {
 
   return (
     <>
-      <PageHeader title="Leave Approvals" breadcrumb="Home / Leave" />
+      {!embedded && <PageHeader title="Leave Approvals" breadcrumb="Home / Leave" />}
 
       <div className="mb-4 flex gap-1 border-b border-border">
         {(["Pending", "History"] as const).map((t) => (

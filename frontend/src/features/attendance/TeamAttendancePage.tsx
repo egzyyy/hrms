@@ -8,7 +8,7 @@ import { Avatar } from "@/components/Avatar";
 import { StatusChip } from "@/components/StatusChip";
 import { SkeletonLoader } from "@/components/SkeletonLoader";
 
-export function TeamAttendancePage() {
+export function TeamAttendancePage({ embedded = false }: { embedded?: boolean } = {}) {
   const { session } = useAuth();
   const managerId = session!.employeeId;
   const today = new Date().toISOString().slice(0, 10);
@@ -23,11 +23,13 @@ export function TeamAttendancePage() {
 
   return (
     <>
-      <PageHeader
-        title="Team Attendance"
-        breadcrumb="Home / Attendance"
-        actions={<input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="h-10 rounded-control border border-border px-3 text-sm" />}
-      />
+      {!embedded && (
+        <PageHeader
+          title="Team Attendance"
+          breadcrumb="Home / Attendance"
+          actions={<input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="h-10 rounded-control border border-border px-3 text-sm" />}
+        />
+      )}
 
       <div className="mb-6 grid grid-cols-3 gap-4">
         <SummaryChip label="Present" value={counts.Present} tone="text-success bg-success-bg" />

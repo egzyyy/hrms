@@ -33,6 +33,15 @@ describe("attendance.listForTeam", () => {
   });
 });
 
+describe("payroll.myPayslips", () => {
+  it("returns the employee's own payslips with period and gross", async () => {
+    const slips = await api.payroll.myPayslips("e2");
+    expect(slips.length).toBeGreaterThan(0);
+    expect(slips.every((s) => s.period.length > 0)).toBe(true);
+    expect(slips.every((s) => s.gross === s.basePay + s.allowances)).toBe(true);
+  });
+});
+
 describe("reviews", () => {
   it("lists direct reports as review targets", async () => {
     const targets = await api.reviews.listForReviewer("e2");

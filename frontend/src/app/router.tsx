@@ -6,13 +6,15 @@ import { RoleGuard } from "@/lib/auth/RoleGuard";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { Dashboard } from "@/features/dashboard/Dashboard";
 import { EmployeesPage } from "@/features/employees/EmployeesPage";
+import { DirectoryPage } from "@/features/directory/DirectoryPage";
 import { LeaveManagementPage } from "@/features/leave/LeaveManagementPage";
-import { LeaveApprovalsPage } from "@/features/leave/LeaveApprovalsPage";
+import { TimeOffPage } from "@/features/timeoff/TimeOffPage";
 import { AttendancePage } from "@/features/attendance/AttendancePage";
-import { TeamAttendancePage } from "@/features/attendance/TeamAttendancePage";
 import { PayrollPage } from "@/features/payroll/PayrollPage";
+import { MyPayslipsPage } from "@/features/payroll/MyPayslipsPage";
 import { OnboardingPage } from "@/features/onboarding/OnboardingPage";
 import { SettingsPage } from "@/features/settings/SettingsPage";
+import { ProfileSettingsPage } from "@/features/settings/ProfileSettingsPage";
 import { TeamReviewsPage } from "@/features/reviews/TeamReviewsPage";
 import { ComingSoon } from "@/features/ComingSoon";
 
@@ -30,10 +32,11 @@ export function AppRoutes() {
       <Route element={<AppLayout />}>
         <Route path="/dashboard" element={<RoleGuard allow={["admin", "manager", "employee"]}><Dashboard /></RoleGuard>} />
         <Route path="/employees" element={<RoleGuard allow={["admin"]}><EmployeesPage /></RoleGuard>} />
-        <Route path="/payroll" element={<RoleGuard allow={["admin"]}><PayrollPage /></RoleGuard>} />
-        <Route path="/settings" element={<RoleGuard allow={["admin"]}><SettingsPage /></RoleGuard>} />
-        <Route path="/leave" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView admin={<LeaveManagementPage />} manager={<LeaveApprovalsPage />} title="Leave" /></RoleGuard>} />
-        <Route path="/attendance" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView admin={<AttendancePage />} manager={<TeamAttendancePage />} title="Attendance" /></RoleGuard>} />
+        <Route path="/directory" element={<RoleGuard allow={["admin", "manager", "employee"]}><DirectoryPage /></RoleGuard>} />
+        <Route path="/payroll" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView admin={<PayrollPage />} manager={<MyPayslipsPage />} employee={<MyPayslipsPage />} title="Payroll" /></RoleGuard>} />
+        <Route path="/settings" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView admin={<SettingsPage />} manager={<ProfileSettingsPage />} employee={<ProfileSettingsPage />} title="Settings" /></RoleGuard>} />
+        <Route path="/leave" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView admin={<LeaveManagementPage />} manager={<TimeOffPage />} title="Leave" /></RoleGuard>} />
+        <Route path="/attendance" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView admin={<AttendancePage />} title="Attendance" /></RoleGuard>} />
         <Route path="/reviews" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView manager={<TeamReviewsPage />} title="Reviews" /></RoleGuard>} />
         <Route path="/onboarding" element={<RoleGuard allow={["admin", "employee"]}><RoleView admin={<OnboardingPage />} title="Onboarding" /></RoleGuard>} />
         <Route path="/profile" element={<RoleGuard allow={["employee"]}><ComingSoon title="My Profile" /></RoleGuard>} />

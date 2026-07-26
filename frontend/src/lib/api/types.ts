@@ -55,6 +55,7 @@ export interface AttendanceRow {
 }
 export interface PayrollRow { employeeId: string; name: string; base: number; allowances: number; deductions: number; net: number; }
 export interface PayrollDraft { period: string; rows: PayrollRow[]; totalCost: number; alreadyRun: boolean; }
+export interface MyPayslip { id: string; period: string; basePay: number; allowances: number; deductions: number; netPay: number; gross: number; }
 
 export interface ApiClient {
   auth: { login(email: string): Promise<Session> };
@@ -94,6 +95,7 @@ export interface ApiClient {
     draft(period: string): Promise<PayrollDraft>;
     history(): Promise<PayrollRun[]>;
     run(period: string): Promise<PayrollRun>;
+    myPayslips(employeeId: string): Promise<MyPayslip[]>;
   };
   onboarding: {
     newHires(): Promise<OnboardingProgress[]>;
