@@ -1,6 +1,6 @@
 import type {
   Employee, LeaveRequest, LeaveType, Holiday, ActivityItem, Role,
-  OnboardingTask, PayrollRun, LeavePolicy, Review, Notification, Message,
+  OnboardingTask, PayrollRun, LeavePolicy, Review, Notification,
 } from "@/lib/types";
 
 export interface Session { email: string; role: Role; employeeId: string; name: string; }
@@ -106,8 +106,5 @@ export interface ApiClient {
   };
   notifications: {
     list(role: Role, employeeId: string): Promise<Notification[]>;
-  };
-  messages: {
-    list(employeeId: string): Promise<Message[]>;
   };
 }

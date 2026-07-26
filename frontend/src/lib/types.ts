@@ -45,4 +45,3 @@ export interface Holiday { date: string; label: string; weekday: string; }
 export interface ActivityItem { id: string; text: string; when: string; }
 export interface LeavePolicy { type: LeaveType; entitlement: number; }
 export interface Notification { id: string; text: string; when: string; unread: boolean; }
-export interface Message { id: string; from: string; subject: string; preview: string; when: string; unread: boolean; }

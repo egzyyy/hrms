@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
-import { Bell, Mail, HelpCircle, LogOut, User } from "lucide-react";
+import { Bell, HelpCircle, LogOut, User } from "lucide-react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth/AuthContext";
 import type { Role } from "@/lib/types";
@@ -16,14 +16,8 @@ export function Topbar() {
     queryFn: () => api.notifications.list(session!.role, session!.employeeId),
     enabled: !!session,
   });
-  const { data: messages } = useQuery({
-    queryKey: ["messages", session?.employeeId],
-    queryFn: () => api.messages.list(session!.employeeId),
-    enabled: !!session,
-  });
 
   const unreadN = notifications?.filter((n) => n.unread).length ?? 0;
-  const unreadM = messages?.filter((m) => m.unread).length ?? 0;
 
   return (
     <header className="flex h-topbar items-center justify-end gap-2 border-b border-border bg-surface px-6">
@@ -57,27 +51,6 @@ export function Topbar() {
                 ))}
               </ul>
             )}
-          </div>
-        )}
-      </HeaderMenu>
-
-      {/* Messages */}
-      <HeaderMenu trigger={<Mail size={20} />} badge={unreadM}>
-        {() => (
-          <div>
-            <div className="border-b border-border px-4 py-3 text-sm font-semibold">Messages</div>
-            <ul className="max-h-80 overflow-y-auto">
-              {(messages ?? []).map((m) => (
-                <li key={m.id} className="border-b border-border px-4 py-3 last:border-0">
-                  <div className="flex items-center justify-between">
-                    <span className={`text-sm ${m.unread ? "font-semibold" : "font-medium"}`}>{m.from}</span>
-                    <span className="text-xs text-text-secondary">{m.when}</span>
-                  </div>
-                  <p className="text-sm">{m.subject}</p>
-                  <p className="truncate text-xs text-text-secondary">{m.preview}</p>
-                </li>
-              ))}
-            </ul>
           </div>
         )}
       </HeaderMenu>

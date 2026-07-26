@@ -290,10 +290,6 @@ export function createMockApi(): ApiClient {
         return delay(out);
       },
     },
-
-    messages: {
-      list: () => delay(db.messages.map((m) => ({ ...m }))),
-    },
   };
 }
 

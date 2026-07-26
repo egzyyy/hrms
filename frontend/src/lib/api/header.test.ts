@@ -21,11 +21,3 @@ describe("notifications.list", () => {
     expect(n.some((x) => /acknowledge/i.test(x.text) && x.unread)).toBe(true);
   });
 });
-
-describe("messages.list", () => {
-  it("returns the inbox with unread items", async () => {
-    const m = await api.messages.list("e3");
-    expect(m.length).toBe(3);
-    expect(m.filter((x) => x.unread).length).toBe(2);
-  });
-});
