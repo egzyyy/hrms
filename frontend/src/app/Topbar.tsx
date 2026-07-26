@@ -65,8 +65,8 @@ export function Topbar() {
               <span className="mt-1 inline-flex rounded-full bg-info-bg px-2 py-0.5 text-[11px] font-medium capitalize text-info">{session?.role}</span>
             </div>
             <div className="py-1">
-              {session?.role === "employee" && (
-                <MenuItem icon={<User size={16} />} label="My Profile" onClick={() => { close(); navigate("/profile"); }} />
+              {session?.role !== "admin" && (
+                <MenuItem icon={<User size={16} />} label="My Profile" onClick={() => { close(); navigate("/settings"); }} />
               )}
               <MenuItem icon={<HelpCircle size={16} />} label="Help Center" onClick={() => { close(); navigate("/help"); }} />
               <MenuItem icon={<LogOut size={16} />} label="Logout" danger onClick={() => { close(); logout(); }} />

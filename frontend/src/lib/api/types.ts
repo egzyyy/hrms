@@ -49,6 +49,8 @@ export interface ReviewInput {
   employeeId: string; reviewerId: string; cycle: string;
   ratings: Record<string, number>; strengths: string; improvements: string; comments: string;
 }
+export interface LeaveRequestInput { employeeId: string; type: LeaveType; startDate: string; endDate: string; reason: string; }
+export interface AttendanceDay { date: string; status: "Present" | "Absent" | "On-leave" | "Weekend"; hours: number; }
 export interface AttendanceRow {
   employeeId: string; name: string; department: string;
   status: "Present" | "Absent" | "On-leave"; checkIn: string | null; checkOut: string | null; hours: number;
@@ -70,6 +72,10 @@ export interface ApiClient {
     listForApprover(approverId: string): Promise<LeaveRequest[]>;
     teamRequests(approverId: string): Promise<TeamLeaveItem[]>;
     listAll(): Promise<LeaveWithEmployee[]>;
+    myRequests(employeeId: string): Promise<LeaveRequest[]>;
+    myBalances(employeeId: string): Promise<SelfLeaveBalance[]>;
+    request(input: LeaveRequestInput): Promise<LeaveRequest>;
+    cancel(id: string): Promise<void>;
     approve(id: string): Promise<LeaveRequest>;
     reject(id: string, note?: string): Promise<LeaveRequest>;
   };
@@ -79,6 +85,8 @@ export interface ApiClient {
   reviews: {
     listForReviewer(reviewerId: string): Promise<ReviewTarget[]>;
     create(input: ReviewInput): Promise<Review>;
+    forEmployee(employeeId: string): Promise<Review[]>;
+    acknowledge(id: string): Promise<Review>;
   };
   dashboard: {
     admin(): Promise<AdminDashboardData>;
@@ -90,6 +98,7 @@ export interface ApiClient {
     checkOut(employeeId: string): Promise<AttendanceToday>;
     listForToday(): Promise<AttendanceRow[]>;
     listForTeam(managerId: string): Promise<AttendanceRow[]>;
+    myMonth(employeeId: string): Promise<AttendanceDay[]>;
   };
   payroll: {
     draft(period: string): Promise<PayrollDraft>;

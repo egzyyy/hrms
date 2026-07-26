@@ -22,12 +22,10 @@ const NAV: Record<Role, NavItem[]> = {
   ],
   employee: [
     { label: "Dashboard", path: "/dashboard", icon: "layout-dashboard" },
-    { label: "My Profile", path: "/profile", icon: "user" },
-    { label: "My Leave", path: "/leave", icon: "calendar" },
-    { label: "My Attendance", path: "/attendance", icon: "clock" },
-    { label: "My Payslips", path: "/payslips", icon: "wallet" },
-    { label: "My Onboarding", path: "/onboarding", icon: "clipboard-check" },
-    { label: "My Reviews", path: "/reviews", icon: "star" },
+    { label: "Payroll", path: "/payroll", icon: "wallet" },
+    { label: "Time Off", path: "/leave", icon: "calendar" },
+    { label: "Performance", path: "/reviews", icon: "star" },
+    { label: "Settings", path: "/settings", icon: "settings" },
   ],
 };
 

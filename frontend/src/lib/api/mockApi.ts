@@ -20,6 +20,8 @@ const ALLOWANCE = 500;
 const deductionsFor = (base: number) => Math.round(base * 0.11);
 const rangesOverlap = (aStart: string, aEnd: string, bStart: string, bEnd: string) =>
   aStart <= bEnd && bStart <= aEnd;
+const daysInclusive = (start: string, end: string) =>
+  Math.max(1, Math.round((Date.parse(end) - Date.parse(start)) / 86_400_000) + 1);
 
 export function createMockApi(): ApiClient {
   const db = createSeed();
@@ -106,10 +108,36 @@ export function createMockApi(): ApiClient {
           }),
         );
       },
+      myRequests: (employeeId) =>
+        delay(db.leaveRequests.filter((r) => r.employeeId === employeeId)
+          .sort((a, b) => b.appliedOn.localeCompare(a.appliedOn)).map((r) => ({ ...r }))),
+      myBalances: (employeeId) =>
+        delay(db.leaveBalances.filter((b) => b.employeeId === employeeId)
+          .map((b) => ({ type: b.type, entitlement: b.entitlement, used: b.used, remaining: b.entitlement - b.used }))),
+      request: (input) => {
+        const emp = db.employees.find((e) => e.id === input.employeeId);
+        const req = {
+          id: `lr-${Date.now()}`, employeeId: input.employeeId, type: input.type,
+          startDate: input.startDate, endDate: input.endDate, days: daysInclusive(input.startDate, input.endDate),
+          reason: input.reason, status: "Pending" as const, approverId: emp?.managerId ?? "e1",
+          appliedOn: new Date().toISOString().slice(0, 10),
+        };
+        db.leaveRequests.push(req);
+        return delay({ ...req });
+      },
+      cancel: async (id) => {
+        const idx = db.leaveRequests.findIndex((r) => r.id === id);
+        if (idx === -1) throw new Error("Not found");
+        db.leaveRequests.splice(idx, 1);
+        return delay(undefined);
+      },
       approve: async (id) => {
         const req = db.leaveRequests.find((r) => r.id === id);
         if (!req) throw new Error("Not found");
         req.status = "Approved";
+        // Deduct the approved days from the employee's balance for that leave type.
+        const bal = db.leaveBalances.find((b) => b.employeeId === req.employeeId && b.type === req.type);
+        if (bal) bal.used = Math.min(bal.entitlement, bal.used + req.days);
         return delay({ ...req });
       },
       reject: async (id, note) => {
@@ -138,6 +166,15 @@ export function createMockApi(): ApiClient {
       create: (input) => {
         const review = { id: `rv${db.reviews.length + 1}-${Date.now()}`, status: "Submitted" as const, ...input };
         db.reviews.push(review);
+        return delay({ ...review });
+      },
+      forEmployee: (employeeId) =>
+        delay(db.reviews.filter((r) => r.employeeId === employeeId)
+          .sort((a, b) => b.cycle.localeCompare(a.cycle)).map((r) => ({ ...r }))),
+      acknowledge: async (id) => {
+        const review = db.reviews.find((r) => r.id === id);
+        if (!review) throw new Error("Not found");
+        review.status = "Acknowledged";
         return delay({ ...review });
       },
     },
@@ -215,6 +252,22 @@ export function createMockApi(): ApiClient {
       },
       listForToday: () => delay(buildAttendanceRows(db.employees)),
       listForTeam: (managerId) => delay(buildAttendanceRows(db.employees.filter((e) => e.managerId === managerId))),
+      myMonth: (employeeId) => {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const approved = db.leaveRequests.filter((r) => r.employeeId === employeeId && r.status === "Approved");
+        const days = Array.from({ length: daysInMonth }, (_, i) => {
+          const d = new Date(year, month, i + 1);
+          const date = d.toISOString().slice(0, 10);
+          const dow = d.getDay();
+          if (dow === 0 || dow === 6) return { date, status: "Weekend" as const, hours: 0 };
+          if (approved.some((r) => rangesOverlap(date, date, r.startDate, r.endDate))) return { date, status: "On-leave" as const, hours: 0 };
+          return { date, status: "Present" as const, hours: 8 };
+        });
+        return delay(days);
+      },
     },
 
     payroll: {

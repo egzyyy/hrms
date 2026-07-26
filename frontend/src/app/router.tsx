@@ -9,6 +9,7 @@ import { EmployeesPage } from "@/features/employees/EmployeesPage";
 import { TeamPage } from "@/features/team/TeamPage";
 import { LeaveManagementPage } from "@/features/leave/LeaveManagementPage";
 import { TimeOffPage } from "@/features/timeoff/TimeOffPage";
+import { EmployeeTimeOffPage } from "@/features/timeoff/EmployeeTimeOffPage";
 import { AttendancePage } from "@/features/attendance/AttendancePage";
 import { PayrollPage } from "@/features/payroll/PayrollPage";
 import { MyPayslipsPage } from "@/features/payroll/MyPayslipsPage";
@@ -16,6 +17,7 @@ import { OnboardingPage } from "@/features/onboarding/OnboardingPage";
 import { SettingsPage } from "@/features/settings/SettingsPage";
 import { ProfileSettingsPage } from "@/features/settings/ProfileSettingsPage";
 import { TeamReviewsPage } from "@/features/reviews/TeamReviewsPage";
+import { EmployeeReviewsPage } from "@/features/reviews/EmployeeReviewsPage";
 import { ComingSoon } from "@/features/ComingSoon";
 
 /** Renders the element for the current role on a shared route; falls back to a placeholder. */
@@ -35,12 +37,10 @@ export function AppRoutes() {
         <Route path="/team" element={<RoleGuard allow={["admin", "manager", "employee"]}><TeamPage /></RoleGuard>} />
         <Route path="/payroll" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView admin={<PayrollPage />} manager={<MyPayslipsPage />} employee={<MyPayslipsPage />} title="Payroll" /></RoleGuard>} />
         <Route path="/settings" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView admin={<SettingsPage />} manager={<ProfileSettingsPage />} employee={<ProfileSettingsPage />} title="Settings" /></RoleGuard>} />
-        <Route path="/leave" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView admin={<LeaveManagementPage />} manager={<TimeOffPage />} title="Leave" /></RoleGuard>} />
+        <Route path="/leave" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView admin={<LeaveManagementPage />} manager={<TimeOffPage />} employee={<EmployeeTimeOffPage />} title="Leave" /></RoleGuard>} />
         <Route path="/attendance" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView admin={<AttendancePage />} title="Attendance" /></RoleGuard>} />
-        <Route path="/reviews" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView manager={<TeamReviewsPage />} title="Reviews" /></RoleGuard>} />
+        <Route path="/reviews" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView manager={<TeamReviewsPage />} employee={<EmployeeReviewsPage />} title="Reviews" /></RoleGuard>} />
         <Route path="/onboarding" element={<RoleGuard allow={["admin", "employee"]}><RoleView admin={<OnboardingPage />} title="Onboarding" /></RoleGuard>} />
-        <Route path="/profile" element={<RoleGuard allow={["employee"]}><ComingSoon title="My Profile" /></RoleGuard>} />
-        <Route path="/payslips" element={<RoleGuard allow={["employee"]}><ComingSoon title="My Payslips" /></RoleGuard>} />
         <Route path="/help" element={<RoleGuard allow={["admin", "manager", "employee"]}><ComingSoon title="Help Center" /></RoleGuard>} />
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
