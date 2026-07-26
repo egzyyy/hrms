@@ -6,7 +6,7 @@ import { RoleGuard } from "@/lib/auth/RoleGuard";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { Dashboard } from "@/features/dashboard/Dashboard";
 import { EmployeesPage } from "@/features/employees/EmployeesPage";
-import { DirectoryPage } from "@/features/directory/DirectoryPage";
+import { TeamPage } from "@/features/team/TeamPage";
 import { LeaveManagementPage } from "@/features/leave/LeaveManagementPage";
 import { TimeOffPage } from "@/features/timeoff/TimeOffPage";
 import { AttendancePage } from "@/features/attendance/AttendancePage";
@@ -32,7 +32,7 @@ export function AppRoutes() {
       <Route element={<AppLayout />}>
         <Route path="/dashboard" element={<RoleGuard allow={["admin", "manager", "employee"]}><Dashboard /></RoleGuard>} />
         <Route path="/employees" element={<RoleGuard allow={["admin"]}><EmployeesPage /></RoleGuard>} />
-        <Route path="/directory" element={<RoleGuard allow={["admin", "manager", "employee"]}><DirectoryPage /></RoleGuard>} />
+        <Route path="/team" element={<RoleGuard allow={["admin", "manager", "employee"]}><TeamPage /></RoleGuard>} />
         <Route path="/payroll" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView admin={<PayrollPage />} manager={<MyPayslipsPage />} employee={<MyPayslipsPage />} title="Payroll" /></RoleGuard>} />
         <Route path="/settings" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView admin={<SettingsPage />} manager={<ProfileSettingsPage />} employee={<ProfileSettingsPage />} title="Settings" /></RoleGuard>} />
         <Route path="/leave" element={<RoleGuard allow={["admin", "manager", "employee"]}><RoleView admin={<LeaveManagementPage />} manager={<TimeOffPage />} title="Leave" /></RoleGuard>} />
