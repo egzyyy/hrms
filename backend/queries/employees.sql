@@ -1,6 +1,9 @@
 -- name: ListEmployees :many
 SELECT * FROM employees ORDER BY name;
 
+-- name: ListActiveEmployees :many
+SELECT * FROM employees WHERE status = 'Active' ORDER BY name;
+
 -- name: GetEmployee :one
 SELECT * FROM employees WHERE id = $1;
 

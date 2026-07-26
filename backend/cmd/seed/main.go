@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"log"
+	"time"
 
 	"hrms/backend/internal/config"
 	"hrms/backend/internal/db"
@@ -23,7 +24,11 @@ func main() {
 		log.Fatal(err)
 	}
 	defer pool.Close()
-	if err := seed.Run(ctx, pool); err != nil {
+	tz, err := time.LoadLocation(cfg.AppTZ)
+	if err != nil {
+		log.Fatalf("invalid APP_TZ %q: %v", cfg.AppTZ, err)
+	}
+	if err := seed.Run(ctx, pool, tz); err != nil {
 		log.Fatalf("seed: %v", err)
 	}
 	log.Println("seed complete")

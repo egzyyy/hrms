@@ -134,6 +134,43 @@ func (q *Queries) GetFirstAdmin(ctx context.Context) (Employee, error) {
 	return i, err
 }
 
+const listActiveEmployees = `-- name: ListActiveEmployees :many
+SELECT id, name, email, phone, department, title, manager_id, start_date, status, base_salary, role, attendance_rate FROM employees WHERE status = 'Active' ORDER BY name
+`
+
+func (q *Queries) ListActiveEmployees(ctx context.Context) ([]Employee, error) {
+	rows, err := q.db.Query(ctx, listActiveEmployees)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []Employee
+	for rows.Next() {
+		var i Employee
+		if err := rows.Scan(
+			&i.ID,
+			&i.Name,
+			&i.Email,
+			&i.Phone,
+			&i.Department,
+			&i.Title,
+			&i.ManagerID,
+			&i.StartDate,
+			&i.Status,
+			&i.BaseSalary,
+			&i.Role,
+			&i.AttendanceRate,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listEmployees = `-- name: ListEmployees :many
 SELECT id, name, email, phone, department, title, manager_id, start_date, status, base_salary, role, attendance_rate FROM employees ORDER BY name
 `

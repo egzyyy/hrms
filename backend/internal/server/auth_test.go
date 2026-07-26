@@ -24,7 +24,7 @@ func newTestServer(t *testing.T) *httptest.Server {
 	pool, err := db.NewPool(ctx, url)
 	require.NoError(t, err)
 	t.Cleanup(pool.Close)
-	require.NoError(t, seed.Run(ctx, pool))
+	require.NoError(t, seed.Run(ctx, pool, time.UTC))
 
 	srv := httptest.NewServer(server.NewRouter(pool, "test-secret", time.UTC))
 	t.Cleanup(srv.Close)

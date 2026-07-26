@@ -3,6 +3,7 @@ package seed_test
 import (
 	"context"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/require"
 
@@ -19,7 +20,7 @@ func TestSeed_PopulatesRoster(t *testing.T) {
 	require.NoError(t, err)
 	defer pool.Close()
 
-	require.NoError(t, seed.Run(ctx, pool))
+	require.NoError(t, seed.Run(ctx, pool, time.UTC))
 
 	q := db.New(pool)
 	employees, err := q.ListEmployees(ctx)
@@ -32,7 +33,7 @@ func TestSeed_PopulatesRoster(t *testing.T) {
 	require.Equal(t, "Aisha Rahman", authRow.EmployeeName)
 
 	// Idempotent: a second run still yields 48, not 96.
-	require.NoError(t, seed.Run(ctx, pool))
+	require.NoError(t, seed.Run(ctx, pool, time.UTC))
 	again, err := q.ListEmployees(ctx)
 	require.NoError(t, err)
 	require.Len(t, again, 48)

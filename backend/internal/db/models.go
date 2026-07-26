@@ -10,6 +10,21 @@ import (
 	"github.com/google/uuid"
 )
 
+type Activity struct {
+	ID        uuid.UUID
+	Text      string
+	WhenLabel string
+	SortOrder int32
+}
+
+type Attendance struct {
+	ID         uuid.UUID
+	EmployeeID uuid.UUID
+	Date       time.Time
+	CheckIn    *string
+	CheckOut   *string
+}
+
 type Employee struct {
 	ID             uuid.UUID
 	Name           string
@@ -23,6 +38,12 @@ type Employee struct {
 	BaseSalary     int32
 	Role           string
 	AttendanceRate int32
+}
+
+type Holiday struct {
+	Date    time.Time
+	Label   string
+	Weekday string
 }
 
 type LeaveBalance struct {
@@ -49,6 +70,46 @@ type LeaveRequest struct {
 	ApproverID *uuid.UUID
 	AppliedOn  time.Time
 	Note       *string
+}
+
+type OnboardingTask struct {
+	ID          uuid.UUID
+	EmployeeID  uuid.UUID
+	TaskName    string
+	Description string
+	DueDate     time.Time
+	Done        bool
+}
+
+type PayrollRun struct {
+	ID        uuid.UUID
+	Period    string
+	RunDate   time.Time
+	Headcount int32
+	TotalCost int64
+	Status    string
+}
+
+type Payslip struct {
+	ID         uuid.UUID
+	RunID      uuid.UUID
+	EmployeeID uuid.UUID
+	BasePay    int32
+	Allowances int32
+	Deductions int32
+	NetPay     int32
+}
+
+type Review struct {
+	ID           uuid.UUID
+	EmployeeID   uuid.UUID
+	ReviewerID   uuid.UUID
+	Cycle        string
+	Ratings      []byte
+	Strengths    string
+	Improvements string
+	Comments     string
+	Status       string
 }
 
 type User struct {

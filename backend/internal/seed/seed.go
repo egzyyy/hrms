@@ -3,7 +3,9 @@ package seed
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"math"
 	"strings"
 	"time"
 
@@ -14,13 +16,21 @@ import (
 	"hrms/backend/internal/db"
 )
 
+const allowance = 500
+
+func deductions(base int32) int32 {
+	return int32(math.Round(float64(base) * 0.11))
+}
+
 type demoAccount struct {
 	email, password, role, empKey string
 }
 
-// Run wipes employees/users and inserts the demo dataset. Idempotent.
-func Run(ctx context.Context, pool *pgxpool.Pool) error {
-	if _, err := pool.Exec(ctx, `TRUNCATE users, employees, leave_requests, leave_balances, leave_policies RESTART IDENTITY CASCADE`); err != nil {
+// Run wipes the dataset and inserts the demo data. Idempotent. tz defines
+// which calendar day "today" is when seeding today's attendance.
+func Run(ctx context.Context, pool *pgxpool.Pool, tz *time.Location) error {
+	if _, err := pool.Exec(ctx, `TRUNCATE users, employees, leave_requests, leave_balances, leave_policies,
+		reviews, holidays, attendance, payroll_runs, payslips, onboarding_tasks, activity RESTART IDENTITY CASCADE`); err != nil {
 		return err
 	}
 	q := db.New(pool)
@@ -185,6 +195,122 @@ func Run(ctx context.Context, pool *pgxpool.Pool) error {
 			}
 		}
 	}
+
+	// Reviews (drive performance scoring; e4/e10 are the low performers).
+	reviews := []struct {
+		empKey, reviewerKey, cycle              string
+		ratings                                 map[string]int
+		strengths, improvements, comments       string
+	}{
+		{"e3", "e2", "2026-H1", map[string]int{"Quality": 4, "Communication": 4, "Ownership": 5}, "Reliable and thorough.", "Speak up more in planning.", "Strong half."},
+		{"e4", "e2", "2026-H1", map[string]int{"Quality": 2, "Communication": 2, "Ownership": 3}, "Handles core tasks when present.", "Missed deadlines; needs to raise code quality and communicate blockers early.", "Performance below expectations this cycle — needs close support."},
+		{"e10", "e2", "2026-H1", map[string]int{"Quality": 3, "Communication": 2, "Ownership": 3}, "Willing to learn.", "Attendance and responsiveness need to improve.", "Still ramping up; watch attendance."},
+	}
+	for _, rv := range reviews {
+		ratings, err := json.Marshal(rv.ratings)
+		if err != nil {
+			return err
+		}
+		if _, err := q.CreateReview(ctx, db.CreateReviewParams{
+			EmployeeID: keyToID[rv.empKey], ReviewerID: keyToID[rv.reviewerKey], Cycle: rv.cycle,
+			Ratings: ratings, Strengths: rv.strengths, Improvements: rv.improvements, Comments: rv.comments,
+		}); err != nil {
+			return err
+		}
+	}
+
+	// Holidays.
+	for _, hd := range []struct{ date, label, weekday string }{
+		{"2026-08-31", "National Day", "Monday"},
+		{"2026-09-16", "Malaysia Day", "Wednesday"},
+		{"2026-11-08", "Deepavali", "Sunday"},
+		{"2026-12-25", "Christmas Day", "Friday"},
+	} {
+		if err := q.CreateHoliday(ctx, db.CreateHolidayParams{Date: mustDate(hd.date), Label: hd.label, Weekday: hd.weekday}); err != nil {
+			return err
+		}
+	}
+
+	// Payroll: the finalized June run plus a payslip per employee.
+	var totalCost int64
+	for _, id := range keyToID {
+		emp, err := q.GetEmployee(ctx, id)
+		if err != nil {
+			return err
+		}
+		totalCost += int64(emp.BaseSalary) + allowance
+	}
+	run, err := q.CreatePayrollRun(ctx, db.CreatePayrollRunParams{
+		Period: "2026-06", RunDate: mustDate("2026-06-28"), Headcount: int32(len(keyToID)), TotalCost: totalCost,
+	})
+	if err != nil {
+		return err
+	}
+	for _, id := range keyToID {
+		emp, err := q.GetEmployee(ctx, id)
+		if err != nil {
+			return err
+		}
+		ded := deductions(emp.BaseSalary)
+		if err := q.CreatePayslip(ctx, db.CreatePayslipParams{
+			RunID: run.ID, EmployeeID: id, BasePay: emp.BaseSalary, Allowances: allowance,
+			Deductions: ded, NetPay: emp.BaseSalary + allowance - ded,
+		}); err != nil {
+			return err
+		}
+	}
+
+	// Onboarding checklists (task_name, description) with per-employee done counts.
+	template := [][2]string{
+		{"Submit documents", "Upload ID and bank details"},
+		{"Complete profile", "Fill personal info and emergency contact"},
+		{"IT setup", "Collect laptop and set up accounts"},
+		{"Security training", "Finish the security awareness module"},
+		{"Meet the team", "Intro calls with the immediate team"},
+		{"Benefits enrollment", "Choose health and retirement options"},
+	}
+	for _, ob := range []struct {
+		empKey string
+		done   int
+	}{{"e2", 4}, {"e3", 4}, {"e6", 5}, {"e10", 2}, {"e25", 1}} {
+		for i, tk := range template {
+			if err := q.CreateOnboardingTask(ctx, db.CreateOnboardingTaskParams{
+				EmployeeID: keyToID[ob.empKey], TaskName: tk[0], Description: tk[1],
+				DueDate: mustDate("2026-08-15"), Done: i < ob.done,
+			}); err != nil {
+				return err
+			}
+		}
+	}
+
+	// Today's attendance: active employees except the out-today set get a check-in.
+	outToday := map[string]bool{"e5": true, "e8": true, "e20": true, "e33": true}
+	now := time.Now().In(tz)
+	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
+	checkIn := "09:00"
+	for key, id := range keyToID {
+		if outToday[key] {
+			continue
+		}
+		if err := q.SeedAttendance(ctx, db.SeedAttendanceParams{
+			EmployeeID: id, Date: today, CheckIn: &checkIn, CheckOut: nil,
+		}); err != nil {
+			return err
+		}
+	}
+
+	// Recent activity feed (admin dashboard).
+	for i, ac := range []struct{ text, when string }{
+		{"Chloe Tan's leave request was approved.", "10 mins ago"},
+		{"New employee Farid Hassan onboarded.", "2 hours ago"},
+		{"June payroll finalized.", "Yesterday, 4:30 PM"},
+		{"Elena Gomez submitted a leave request.", "Yesterday, 11:02 AM"},
+	} {
+		if err := q.CreateActivity(ctx, db.CreateActivityParams{Text: ac.text, WhenLabel: ac.when, SortOrder: int32(i + 1)}); err != nil {
+			return err
+		}
+	}
+
 	return nil
 }
 

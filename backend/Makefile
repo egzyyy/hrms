@@ -16,7 +16,7 @@ run:
 	go run ./cmd/server
 
 test:
-	go test ./...
+	go test -p 1 ./...
 
 sqlc:
 	sqlc generate

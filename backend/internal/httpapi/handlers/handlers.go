@@ -24,6 +24,18 @@ func New(pool *pgxpool.Pool, secret string, tz *time.Location) *Handlers {
 	return &Handlers{q: db.New(pool), pool: pool, secret: secret, tz: tz}
 }
 
+// today returns the current calendar date (in the configured tz) as a
+// UTC-midnight time, matching how date columns are stored.
+func (h *Handlers) today() time.Time {
+	n := time.Now().In(h.tz)
+	return time.Date(n.Year(), n.Month(), n.Day(), 0, 0, 0, 0, time.UTC)
+}
+
+// nowHM is the current wall-clock time as "HH:MM" in the configured tz.
+func (h *Handlers) nowHM() string {
+	return time.Now().In(h.tz).Format("15:04")
+}
+
 // callerEmployeeID parses the employee UUID carried in the JWT. The value
 // originates from a token we signed, so a parse failure is a server bug.
 func callerEmployeeID(r *http.Request) (uuid.UUID, bool) {
