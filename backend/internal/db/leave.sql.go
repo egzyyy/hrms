@@ -342,6 +342,23 @@ func (q *Queries) SetLeaveRequestStatus(ctx context.Context, arg SetLeaveRequest
 	return i, err
 }
 
+const subUsedLeaveDays = `-- name: SubUsedLeaveDays :exec
+UPDATE leave_balances
+SET used = GREATEST(0, used - $1)
+WHERE employee_id = $2 AND type = $3
+`
+
+type SubUsedLeaveDaysParams struct {
+	Days       int32
+	EmployeeID uuid.UUID
+	Type       string
+}
+
+func (q *Queries) SubUsedLeaveDays(ctx context.Context, arg SubUsedLeaveDaysParams) error {
+	_, err := q.db.Exec(ctx, subUsedLeaveDays, arg.Days, arg.EmployeeID, arg.Type)
+	return err
+}
+
 const upsertLeaveBalance = `-- name: UpsertLeaveBalance :exec
 INSERT INTO leave_balances (employee_id, type, entitlement, used)
 VALUES ($1, $2, $3, $4)

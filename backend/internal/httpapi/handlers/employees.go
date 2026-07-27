@@ -9,11 +9,18 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 
 	"hrms/backend/internal/db"
 	"hrms/backend/internal/dto"
 	"hrms/backend/internal/httpapi"
 )
+
+// isUniqueViolation reports whether err is a Postgres unique-constraint failure.
+func isUniqueViolation(err error) bool {
+	var pgErr *pgconn.PgError
+	return errors.As(err, &pgErr) && pgErr.Code == "23505"
+}
 
 func (h *Handlers) ListEmployees(w http.ResponseWriter, r *http.Request) {
 	rows, err := h.q.ListEmployees(r.Context())
@@ -88,6 +95,10 @@ func (h *Handlers) CreateEmployee(w http.ResponseWriter, r *http.Request) {
 		Role: in.Role, AttendanceRate: 96,
 	})
 	if err != nil {
+		if isUniqueViolation(err) {
+			httpapi.Error(w, http.StatusConflict, "email already in use")
+			return
+		}
 		httpapi.Error(w, http.StatusBadRequest, "could not create employee")
 		return
 	}
@@ -156,6 +167,10 @@ func (h *Handlers) UpdateEmployee(w http.ResponseWriter, r *http.Request) {
 	}
 	emp, err := h.q.UpdateEmployee(r.Context(), params)
 	if err != nil {
+		if isUniqueViolation(err) {
+			httpapi.Error(w, http.StatusConflict, "email already in use")
+			return
+		}
 		httpapi.Error(w, http.StatusBadRequest, "could not update employee")
 		return
 	}

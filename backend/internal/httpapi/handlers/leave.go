@@ -59,6 +59,10 @@ func (h *Handlers) RequestLeave(w http.ResponseWriter, r *http.Request) {
 		httpapi.Error(w, http.StatusBadRequest, "invalid request body")
 		return
 	}
+	if !validLeaveType(in.Type) {
+		httpapi.Error(w, http.StatusBadRequest, "invalid leave type")
+		return
+	}
 	start, err := time.Parse(dto.DateFmt, in.StartDate)
 	if err != nil {
 		httpapi.Error(w, http.StatusBadRequest, "invalid startDate")
@@ -67,6 +71,10 @@ func (h *Handlers) RequestLeave(w http.ResponseWriter, r *http.Request) {
 	end, err := time.Parse(dto.DateFmt, in.EndDate)
 	if err != nil {
 		httpapi.Error(w, http.StatusBadRequest, "invalid endDate")
+		return
+	}
+	if end.Before(start) {
+		httpapi.Error(w, http.StatusBadRequest, "endDate must be on or after startDate")
 		return
 	}
 
@@ -121,11 +129,34 @@ func (h *Handlers) CancelLeave(w http.ResponseWriter, r *http.Request) {
 		httpapi.Error(w, http.StatusForbidden, "forbidden")
 		return
 	}
-	if err := h.q.DeleteLeaveRequest(r.Context(), id); err != nil {
+	// Cancelling an already-approved request returns the deducted days to the
+	// balance; do the restore and delete atomically.
+	tx, err := h.pool.Begin(r.Context())
+	if err != nil {
+		httpapi.Error(w, http.StatusInternalServerError, "could not start transaction")
+		return
+	}
+	defer tx.Rollback(r.Context())
+	qtx := h.q.WithTx(tx)
+	if req.Status == "Approved" {
+		if err := qtx.SubUsedLeaveDays(r.Context(), db.SubUsedLeaveDaysParams{EmployeeID: req.EmployeeID, Type: req.Type, Days: req.Days}); err != nil {
+			httpapi.Error(w, http.StatusInternalServerError, "could not restore balance")
+			return
+		}
+	}
+	if err := qtx.DeleteLeaveRequest(r.Context(), id); err != nil {
 		httpapi.Error(w, http.StatusInternalServerError, "could not cancel")
 		return
 	}
+	if err := tx.Commit(r.Context()); err != nil {
+		httpapi.Error(w, http.StatusInternalServerError, "could not commit")
+		return
+	}
 	w.WriteHeader(http.StatusNoContent)
+}
+
+func validLeaveType(t string) bool {
+	return t == "Annual" || t == "Sick" || t == "Unpaid"
 }
 
 // --- approver endpoints (approver id from JWT) ---

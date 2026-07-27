@@ -15,7 +15,10 @@ func NewRouter(pool *pgxpool.Pool, secret string, tz *time.Location) *chi.Mux {
 	h := handlers.New(pool, secret, tz)
 
 	r := chi.NewRouter()
-	r.Use(chimw.Recoverer)
+	r.Use(chimw.Logger, chimw.Recoverer)
+
+	r.Get("/health", h.Health)
+
 	r.Route("/api", func(r chi.Router) {
 		r.Post("/auth/login", h.Login)
 

@@ -42,6 +42,11 @@ SET used = LEAST(entitlement, used + sqlc.arg(days))
 WHERE employee_id = sqlc.arg(employee_id) AND type = sqlc.arg(type)
 RETURNING *;
 
+-- name: SubUsedLeaveDays :exec
+UPDATE leave_balances
+SET used = GREATEST(0, used - sqlc.arg(days))
+WHERE employee_id = sqlc.arg(employee_id) AND type = sqlc.arg(type);
+
 -- name: ListLeavePolicies :many
 SELECT * FROM leave_policies ORDER BY type;
 
