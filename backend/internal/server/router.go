@@ -5,6 +5,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	chimw "github.com/go-chi/chi/v5/middleware"
+	"github.com/go-chi/cors"
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"hrms/backend/internal/httpapi"
@@ -15,6 +16,14 @@ func NewRouter(pool *pgxpool.Pool, secret string, tz *time.Location) *chi.Mux {
 	h := handlers.New(pool, secret, tz)
 
 	r := chi.NewRouter()
+	// Allow the browser SPA (different origin/port) to call the API. Auth is via
+	// Bearer token, not cookies, so a permissive origin is safe for this demo.
+	r.Use(cors.Handler(cors.Options{
+		AllowedOrigins: []string{"*"},
+		AllowedMethods: []string{"GET", "POST", "PATCH", "DELETE", "OPTIONS"},
+		AllowedHeaders: []string{"Authorization", "Content-Type"},
+		MaxAge:         300,
+	}))
 	r.Use(chimw.Logger, chimw.Recoverer)
 
 	r.Get("/health", h.Health)
