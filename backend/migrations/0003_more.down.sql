@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS activity;
+DROP TABLE IF EXISTS onboarding_tasks;
+DROP TABLE IF EXISTS payslips;
+DROP TABLE IF EXISTS payroll_runs;
+DROP TABLE IF EXISTS attendance;
+DROP TABLE IF EXISTS holidays;
+DROP TABLE IF EXISTS reviews;
