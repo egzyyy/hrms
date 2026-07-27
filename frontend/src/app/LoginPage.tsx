@@ -6,11 +6,12 @@ export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    try { await login(email); navigate("/dashboard"); }
+    try { await login(email, password); navigate("/dashboard"); }
     catch { setError("Invalid credentials"); }
   }
 
@@ -26,7 +27,8 @@ export function LoginPage() {
         </div>
         <div>
           <label htmlFor="password" className="text-sm font-medium">Password</label>
-          <input id="password" type="password" className="w-full h-10 border border-border rounded-control px-3 mt-1" />
+          <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)}
+            className="w-full h-10 border border-border rounded-control px-3 mt-1" />
         </div>
         <button type="submit" className="w-full h-10 bg-primary text-white rounded-control font-medium">Sign in</button>
         <p className="text-xs text-text-secondary text-center">Demo: admin@hrms.demo / manager@hrms.demo / employee@hrms.demo</p>

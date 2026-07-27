@@ -68,7 +68,7 @@ export interface PayrollDraft { period: string; rows: PayrollRow[]; totalCost: n
 export interface MyPayslip { id: string; period: string; basePay: number; allowances: number; deductions: number; netPay: number; gross: number; }
 
 export interface ApiClient {
-  auth: { login(email: string): Promise<Session> };
+  auth: { login(email: string, password?: string): Promise<Session> };
   employees: {
     list(): Promise<Employee[]>;
     get(id: string): Promise<Employee | undefined>;

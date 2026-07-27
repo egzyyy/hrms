@@ -10,10 +10,10 @@ export interface SeedData {
   leavePolicies: LeavePolicy[]; attendanceRates: Record<string, number>; outTodayIds: string[];
 }
 
-export const DEMO_ACCOUNTS: { email: string; role: Role; employeeId: string }[] = [
-  { email: "admin@hrms.demo", role: "admin", employeeId: "e1" },
-  { email: "manager@hrms.demo", role: "manager", employeeId: "e2" },
-  { email: "employee@hrms.demo", role: "employee", employeeId: "e3" },
+export const DEMO_ACCOUNTS: { email: string; role: Role; employeeId: string; password: string }[] = [
+  { email: "admin@hrms.demo", role: "admin", employeeId: "e1", password: "admin123" },
+  { email: "manager@hrms.demo", role: "manager", employeeId: "e2", password: "manager123" },
+  { email: "employee@hrms.demo", role: "employee", employeeId: "e3", password: "employee123" },
 ];
 
 // Standard 6-item onboarding checklist; `doneCount` items are marked complete.

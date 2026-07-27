@@ -1,11 +1,11 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { api, type Session } from "@/lib/api";
+import { api, clearToken, type Session } from "@/lib/api";
 import { DEMO_ACCOUNTS } from "@/lib/seed";
 import type { Role } from "@/lib/types";
 
 interface AuthValue {
   session: Session | null;
-  login(email: string): Promise<void>;
+  login(email: string, password: string): Promise<void>;
   logout(): void;
   setRole(role: Role): Promise<void>;
 }
@@ -14,11 +14,16 @@ const AuthContext = createContext<AuthValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
-  const login = async (email: string) => { setSession(await api.auth.login(email)); };
-  const logout = () => setSession(null);
+  const login = async (email: string, password: string) => {
+    setSession(await api.auth.login(email, password));
+  };
+  const logout = () => {
+    clearToken();
+    setSession(null);
+  };
   const setRole = async (role: Role) => {
     const acct = DEMO_ACCOUNTS.find((a) => a.role === role);
-    if (acct) setSession(await api.auth.login(acct.email));
+    if (acct) setSession(await api.auth.login(acct.email, acct.password));
   };
   return <AuthContext.Provider value={{ session, login, logout, setRole }}>{children}</AuthContext.Provider>;
 }
