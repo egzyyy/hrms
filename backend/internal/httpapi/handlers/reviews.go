@@ -14,6 +14,10 @@ import (
 	"hrms/backend/internal/httpapi"
 )
 
+// ListForReviewer handles GET /reviews/reviewer: the calling manager's direct
+// reports, each paired with their most recent review (if any) so the UI can show
+// who is due. A missing review (ErrNoRows) is expected and left as nil — only a
+// real DB error aborts the request.
 func (h *Handlers) ListForReviewer(w http.ResponseWriter, r *http.Request) {
 	empID, ok := callerEmployeeID(r)
 	if !ok {
@@ -40,6 +44,10 @@ func (h *Handlers) ListForReviewer(w http.ResponseWriter, r *http.Request) {
 	httpapi.JSON(w, http.StatusOK, out)
 }
 
+// CreateReview handles POST /reviews: a manager/admin writes a performance
+// review. The reviewer is taken from the token (you can't submit as someone
+// else). Ratings is a flexible map, so it's stored as JSON in a single column
+// rather than as fixed table columns. Manager/admin only.
 func (h *Handlers) CreateReview(w http.ResponseWriter, r *http.Request) {
 	reviewerID, ok := callerEmployeeID(r)
 	if !ok {
@@ -56,6 +64,7 @@ func (h *Handlers) CreateReview(w http.ResponseWriter, r *http.Request) {
 		httpapi.Error(w, http.StatusBadRequest, "invalid employeeId")
 		return
 	}
+	// Serialize the ratings map to JSON bytes for the jsonb column.
 	ratings, err := json.Marshal(in.Ratings)
 	if err != nil {
 		httpapi.Error(w, http.StatusBadRequest, "invalid ratings")
@@ -72,6 +81,9 @@ func (h *Handlers) CreateReview(w http.ResponseWriter, r *http.Request) {
 	httpapi.JSON(w, http.StatusCreated, dto.FromReview(review))
 }
 
+// ReviewsForEmployee handles GET /employees/{id}/reviews: all reviews for one
+// employee. Access is row-level (see canViewReviews) rather than a flat role
+// check, so it's enforced here in the handler.
 func (h *Handlers) ReviewsForEmployee(w http.ResponseWriter, r *http.Request) {
 	caller, _ := httpapi.CallerFrom(r.Context())
 	id, err := uuid.Parse(chi.URLParam(r, "id"))
@@ -95,6 +107,10 @@ func (h *Handlers) ReviewsForEmployee(w http.ResponseWriter, r *http.Request) {
 	httpapi.JSON(w, http.StatusOK, out)
 }
 
+// canViewReviews implements who may read a given employee's reviews: admins see
+// everyone; managers see their own reviews and those of their direct reports;
+// everyone else sees only their own. This mirrors canViewEmployee but adds the
+// DB lookup needed to confirm a manager/report relationship.
 func (h *Handlers) canViewReviews(r *http.Request, caller httpapi.Caller, target uuid.UUID) bool {
 	switch caller.Role {
 	case "admin":
@@ -110,6 +126,8 @@ func (h *Handlers) canViewReviews(r *http.Request, caller httpapi.Caller, target
 	}
 }
 
+// AcknowledgeReview handles POST /reviews/{id}/acknowledge: the reviewed employee
+// marks their review as seen. Only the review's own subject may acknowledge it.
 func (h *Handlers) AcknowledgeReview(w http.ResponseWriter, r *http.Request) {
 	empID, ok := callerEmployeeID(r)
 	if !ok {

@@ -3,12 +3,11 @@ import { useNavigate } from "react-router-dom";
 import { Bell, HelpCircle, LogOut, User } from "lucide-react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth/AuthContext";
-import type { Role } from "@/lib/types";
 import { Avatar } from "@/components/Avatar";
 import { HeaderMenu } from "@/components/HeaderMenu";
 
 export function Topbar() {
-  const { session, setRole, logout } = useAuth();
+  const { session, logout } = useAuth();
   const navigate = useNavigate();
 
   const { data: notifications } = useQuery({
@@ -21,16 +20,6 @@ export function Topbar() {
 
   return (
     <header className="flex h-topbar items-center justify-end gap-2 border-b border-border bg-surface px-6">
-      <label className="text-xs text-text-secondary">Demo role:</label>
-      <select
-        className="mr-2 h-9 rounded-control border border-border px-2 text-sm"
-        value={session?.role} onChange={(e) => void setRole(e.target.value as Role)}
-      >
-        <option value="admin">Admin</option>
-        <option value="manager">Manager</option>
-        <option value="employee">Employee</option>
-      </select>
-
       {/* Notifications */}
       <HeaderMenu trigger={<Bell size={20} />} badge={unreadN}>
         {() => (

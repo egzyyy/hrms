@@ -13,8 +13,13 @@ import (
 	"hrms/backend/internal/service"
 )
 
+// PayrollDraft handles GET /payroll/draft?period=YYYY-MM: a PREVIEW of what
+// payroll would be for the given period. It computes each active employee's pay
+// (base + allowance - deductions) and the total, WITHOUT saving anything. The
+// AlreadyRun flag tells the UI whether a real run already exists for the period
+// so it can disable the "Run" button. Admin-only.
 func (h *Handlers) PayrollDraft(w http.ResponseWriter, r *http.Request) {
-	period := r.URL.Query().Get("period")
+	period := r.URL.Query().Get("period") // read ?period= from the query string
 	active, err := h.q.ListActiveEmployees(r.Context())
 	if err != nil {
 		httpapi.Error(w, http.StatusInternalServerError, "could not load employees")
@@ -31,11 +36,13 @@ func (h *Handlers) PayrollDraft(w http.ResponseWriter, r *http.Request) {
 		})
 		totalCost += int64(e.BaseSalary) + service.Allowance
 	}
+	// A nil error means a run for this period was found -> already run.
 	_, err = h.q.GetPayrollRunByPeriod(r.Context(), period)
 	alreadyRun := err == nil
 	httpapi.JSON(w, http.StatusOK, dto.PayrollDraft{Period: period, Rows: rows, TotalCost: totalCost, AlreadyRun: alreadyRun})
 }
 
+// PayrollHistory handles GET /payroll: the list of past payroll runs. Admin-only.
 func (h *Handlers) PayrollHistory(w http.ResponseWriter, r *http.Request) {
 	runs, err := h.q.ListPayrollRuns(r.Context())
 	if err != nil {
@@ -49,6 +56,11 @@ func (h *Handlers) PayrollHistory(w http.ResponseWriter, r *http.Request) {
 	httpapi.JSON(w, http.StatusOK, out)
 }
 
+// RunPayroll handles POST /payroll/run: actually executes payroll for a period.
+// It creates one payroll_run row plus a payslip for every active employee, all
+// inside a single transaction — so a failure partway through can't leave a run
+// with only half its payslips. Running the same period twice is blocked.
+// Admin-only.
 func (h *Handlers) RunPayroll(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		Period string `json:"period"`
@@ -57,7 +69,9 @@ func (h *Handlers) RunPayroll(w http.ResponseWriter, r *http.Request) {
 		httpapi.Error(w, http.StatusBadRequest, "period is required")
 		return
 	}
-	// Duplicate-run guard.
+	// Duplicate-run guard: refuse if this period already has a run. Here a nil
+	// error means "found" (so it's a duplicate); ErrNoRows means "not found"
+	// (good, proceed); anything else is a real DB failure.
 	if _, err := h.q.GetPayrollRunByPeriod(r.Context(), body.Period); err == nil {
 		httpapi.Error(w, http.StatusBadRequest, "Payroll already run for this period")
 		return
@@ -76,6 +90,8 @@ func (h *Handlers) RunPayroll(w http.ResponseWriter, r *http.Request) {
 		totalCost += int64(e.BaseSalary) + service.Allowance
 	}
 
+	// One transaction wraps the run + all payslips (see the atomicity note in
+	// leave.go's CancelLeave for how Begin/Rollback/Commit fit together).
 	tx, err := h.pool.Begin(r.Context())
 	if err != nil {
 		httpapi.Error(w, http.StatusInternalServerError, "could not start transaction")
@@ -91,6 +107,7 @@ func (h *Handlers) RunPayroll(w http.ResponseWriter, r *http.Request) {
 		httpapi.Error(w, http.StatusInternalServerError, "could not create run")
 		return
 	}
+	// One payslip per active employee, all attached to this run.
 	for _, e := range active {
 		ded := service.PayrollDeductions(e.BaseSalary)
 		if err := qtx.CreatePayslip(r.Context(), db.CreatePayslipParams{
@@ -108,6 +125,8 @@ func (h *Handlers) RunPayroll(w http.ResponseWriter, r *http.Request) {
 	httpapi.JSON(w, http.StatusOK, dto.FromPayrollRun(run))
 }
 
+// MyPayslips handles GET /me/payslips: the caller's own payslips across all
+// periods, with gross (base + allowances) computed for display.
 func (h *Handlers) MyPayslips(w http.ResponseWriter, r *http.Request) {
 	empID, ok := callerEmployeeID(r)
 	if !ok {

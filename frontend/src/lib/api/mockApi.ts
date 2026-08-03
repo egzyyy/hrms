@@ -371,6 +371,13 @@ export function createMockApi(): ApiClient {
         return delay(out);
       },
     },
+
+    ai: {
+      // The mock has no real AI backend, so it returns a canned reply. The live
+      // assistant only works against the Go backend (createHttpApi).
+      ask: (_question: string) =>
+        delay({ answer: "The AI assistant is only available when connected to the live backend." }),
+    },
   };
 }
 

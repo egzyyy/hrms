@@ -1,3 +1,6 @@
+// Package server wires the whole HTTP API together: it builds the router that
+// maps each URL + method to a handler and stacks the right middleware in front.
+// This file is the single place to see every route the backend exposes.
 package server
 
 import (
@@ -12,8 +15,21 @@ import (
 	"hrms/backend/internal/httpapi/handlers"
 )
 
-func NewRouter(pool *pgxpool.Pool, secret string, tz *time.Location) *chi.Mux {
-	h := handlers.New(pool, secret, tz)
+// NewRouter builds and returns the fully-wired HTTP router. It receives the
+// shared dependencies (the DB pool, the JWT signing secret, and the app
+// timezone), hands them to the handlers, and registers every route.
+//
+// Reading tips for maintainers:
+//   - Routes are grouped by feature (Employees, Leave, Attendance, ...).
+//   - `r.Use(...)` applies middleware to everything below it.
+//   - `r.With(mw).Get(...)` applies middleware to that one route only.
+//   - Most routes live inside the RequireAuth group, so they need a valid login
+//     token; `/health` and `/auth/login` are the public exceptions.
+//   - RequireRole("admin") etc. restrict a route to specific roles. Where access
+//     depends on WHICH row is requested, the check is done inside the handler
+//     instead (noted with an inline comment on those routes).
+func NewRouter(pool *pgxpool.Pool, secret string, tz *time.Location, anthropicKey string) *chi.Mux {
+	h := handlers.New(pool, secret, tz, anthropicKey)
 
 	r := chi.NewRouter()
 	// Allow the browser SPA (different origin/port) to call the API. Auth is via
@@ -24,13 +40,19 @@ func NewRouter(pool *pgxpool.Pool, secret string, tz *time.Location) *chi.Mux {
 		AllowedHeaders: []string{"Authorization", "Content-Type"},
 		MaxAge:         300,
 	}))
+	// Logger writes a line per request; Recoverer catches panics in a handler
+	// and turns them into a 500 instead of crashing the whole server.
 	r.Use(chimw.Logger, chimw.Recoverer)
 
+	// Public: a health check for load balancers / uptime monitors. No auth.
 	r.Get("/health", h.Health)
 
 	r.Route("/api", func(r chi.Router) {
+		// Public: logging in is how you GET a token, so it can't require one.
 		r.Post("/auth/login", h.Login)
 
+		// Everything in this group is protected: RequireAuth runs first and
+		// rejects any request without a valid token before the handler runs.
 		r.Group(func(r chi.Router) {
 			r.Use(httpapi.RequireAuth(secret))
 
@@ -97,6 +119,11 @@ func NewRouter(pool *pgxpool.Pool, secret string, tz *time.Location) *chi.Mux {
 
 			// Notifications
 			r.Get("/me/notifications", h.Notifications)
+
+			// AI assistant — answers natural-language questions by calling the
+			// same DB queries the rest of the API uses (function calling). The
+			// handler enforces per-tool access based on the caller's role.
+			r.Post("/ai/ask", h.AIAsk)
 		})
 	})
 	return r

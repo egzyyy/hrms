@@ -26,7 +26,8 @@ func newTestServer(t *testing.T) *httptest.Server {
 	t.Cleanup(pool.Close)
 	require.NoError(t, seed.Run(ctx, pool, time.UTC))
 
-	srv := httptest.NewServer(server.NewRouter(pool, "test-secret", time.UTC))
+	// AI assistant key is empty in tests: /ai/ask returns 503, the rest is unaffected.
+	srv := httptest.NewServer(server.NewRouter(pool, "test-secret", time.UTC, ""))
 	t.Cleanup(srv.Close)
 	return srv
 }

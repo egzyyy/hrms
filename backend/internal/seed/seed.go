@@ -16,19 +16,27 @@ import (
 	"hrms/backend/internal/db"
 )
 
+// allowance/deductions mirror the payroll figures in the service package so the
+// seeded payslips match what a real payroll run would produce.
 const allowance = 500
 
 func deductions(base int32) int32 {
 	return int32(math.Round(float64(base) * 0.11))
 }
 
+// demoAccount is a login we create so the app can be tried immediately. empKey
+// links the account to a seeded employee by its temporary key (see keyToID).
 type demoAccount struct {
 	email, password, role, empKey string
 }
 
-// Run wipes the dataset and inserts the demo data. Idempotent. tz defines
-// which calendar day "today" is when seeding today's attendance.
+// Run wipes the dataset and inserts the demo data. It is idempotent: running it
+// again produces the same result because it TRUNCATEs (empties) every table
+// first, so there are never duplicates. tz defines which calendar day counts as
+// "today" when seeding today's attendance.
 func Run(ctx context.Context, pool *pgxpool.Pool, tz *time.Location) error {
+	// Empty all tables and reset identity counters. CASCADE also clears any rows
+	// that reference these via foreign keys, so order doesn't matter here.
 	if _, err := pool.Exec(ctx, `TRUNCATE users, employees, leave_requests, leave_balances, leave_policies,
 		reviews, holidays, attendance, payroll_runs, payslips, onboarding_tasks, activity RESTART IDENTITY CASCADE`); err != nil {
 		return err
@@ -36,7 +44,11 @@ func Run(ctx context.Context, pool *pgxpool.Pool, tz *time.Location) error {
 	q := db.New(pool)
 	start := time.Date(2023, 1, 15, 0, 0, 0, 0, time.UTC)
 
-	// keyToID maps the frontend seed key ("e1".."e48") to the real UUID.
+	// The real database assigns each employee a random UUID, but the seed data
+	// refers to people by stable keys ("e1".."e48") — e.g. "this employee's
+	// manager is e2". keyToID remembers the UUID each key got, so later inserts
+	// can resolve those references. insert() is a local helper that creates one
+	// employee, wiring up the manager from a key and recording the new UUID.
 	keyToID := map[string]uuid.UUID{}
 	insert := func(key, name, email, phone, dept, title, mgrKey string, salary, rate int32, role string, sd time.Time) error {
 		var mgr *uuid.UUID
@@ -314,6 +326,10 @@ func Run(ctx context.Context, pool *pgxpool.Pool, tz *time.Location) error {
 	return nil
 }
 
+// mustDate parses a "YYYY-MM-DD" string, ignoring the error. The "must" prefix
+// is a Go convention for helpers that assume valid input: here every date is a
+// hardcoded literal in this file, so a parse failure would be a typo caught in
+// testing, not a runtime condition worth handling. Never use this on user input.
 func mustDate(s string) time.Time {
 	t, _ := time.Parse("2006-01-02", s)
 	return t

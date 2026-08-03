@@ -14,8 +14,13 @@ import (
 	"hrms/backend/internal/httpapi"
 )
 
-// Notifications derives per-role alerts on the fly (never stored). Text and
-// relative-time strings are part of the frontend contract — kept verbatim.
+// Notifications handles GET /me/notifications. Alerts are COMPUTED from current
+// data on each request (pending leave, unfinished onboarding, reviews due...)
+// rather than stored in a table — simpler, and always up to date. What you get
+// depends on your role, so we branch to a role-specific builder.
+//
+// The human text and relative-time strings ("just now", "2h ago") are part of
+// the contract the frontend renders, so keep them verbatim when editing.
 func (h *Handlers) Notifications(w http.ResponseWriter, r *http.Request) {
 	caller, _ := httpapi.CallerFrom(r.Context())
 	empID, _ := callerEmployeeID(r)
@@ -33,6 +38,10 @@ func (h *Handlers) Notifications(w http.ResponseWriter, r *http.Request) {
 	httpapi.JSON(w, http.StatusOK, out)
 }
 
+// adminNotifications builds org-wide alerts: leave awaiting review, new hires
+// still onboarding, flagged performance, and the monthly payroll reminder. Each
+// data source is best-effort — on a query error we skip that alert rather than
+// failing the whole endpoint.
 func (h *Handlers) adminNotifications(ctx context.Context) []dto.Notification {
 	out := []dto.Notification{}
 	if pending, err := h.q.CountPendingLeave(ctx); err == nil && pending > 0 {
@@ -60,6 +69,8 @@ func (h *Handlers) adminNotifications(ctx context.Context) []dto.Notification {
 	return out
 }
 
+// managerNotifications builds alerts scoped to one manager: leave requests from
+// their team, and direct reports who have never had a performance review.
 func (h *Handlers) managerNotifications(ctx context.Context, empID uuid.UUID) []dto.Notification {
 	out := []dto.Notification{}
 	if reqs, err := h.q.ListLeaveRequestsByApprover(ctx, &empID); err == nil {
@@ -87,6 +98,8 @@ func (h *Handlers) managerNotifications(ctx context.Context, empID uuid.UUID) []
 	return out
 }
 
+// employeeNotifications builds personal alerts: recent decisions on the caller's
+// own leave (capped at 3) and any performance review awaiting acknowledgement.
 func (h *Handlers) employeeNotifications(ctx context.Context, empID uuid.UUID) []dto.Notification {
 	out := []dto.Notification{}
 	if reqs, err := h.q.MyLeaveRequests(ctx, empID); err == nil {

@@ -14,6 +14,10 @@ import (
 	"hrms/backend/internal/httpapi"
 )
 
+// AdminDashboard handles GET /dashboard/admin: the org-wide overview. It gathers
+// several independent metrics — headcount by department, % present today, pending
+// leave, last payroll cost, onboarding progress, and recent activity — into one
+// response so the front page needs a single request. Admin-only.
 func (h *Handlers) AdminDashboard(w http.ResponseWriter, r *http.Request) {
 	active, err := h.q.ListActiveEmployees(r.Context())
 	if err != nil {
@@ -69,6 +73,8 @@ func (h *Handlers) AdminDashboard(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 
+	// Last payroll cost. No runs yet (ErrNoRows) is fine — leave it at 0; any
+	// other error is a real failure.
 	var lastCost int64
 	if run, err := h.q.LastPayrollRun(r.Context()); err == nil {
 		lastCost = run.TotalCost
@@ -100,6 +106,10 @@ func (h *Handlers) AdminDashboard(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+// SelfDashboard handles GET /me/dashboard: the personal home page for any logged-
+// in employee. Like AdminDashboard it bundles several pieces (today's attendance,
+// leave balances, onboarding progress, recent leave, upcoming holidays) into one
+// response, but everything is scoped to the caller's own id from the token.
 func (h *Handlers) SelfDashboard(w http.ResponseWriter, r *http.Request) {
 	empID, ok := callerEmployeeID(r)
 	if !ok {

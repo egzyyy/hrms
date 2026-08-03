@@ -130,4 +130,8 @@ export interface ApiClient {
   notifications: {
     list(role: Role, employeeId: string): Promise<Notification[]>;
   };
+  ai: {
+    /** Ask the AI assistant a natural-language question about HR data. */
+    ask(question: string): Promise<{ answer: string }>;
+  };
 }

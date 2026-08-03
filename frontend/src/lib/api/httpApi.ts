@@ -132,5 +132,9 @@ export function createHttpApi(): ApiClient {
     notifications: {
       list: (_role: Role, _employeeId: string) => get<Notification[]>("/me/notifications"),
     },
+
+    ai: {
+      ask: (question: string) => post<{ answer: string }>("/ai/ask", { question }),
+    },
   };
 }

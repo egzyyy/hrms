@@ -1,6 +1,9 @@
-// Package service holds pure business logic — the rules from the frontend mock,
-// moved server-side. Functions here take plain values so they unit-test without
-// a database.
+// Package service holds pure business logic — the rules of the app (how many
+// leave days a range is, how a performance score is computed, etc.), with no
+// HTTP and no database involved. Keeping these rules here, separate from the
+// handlers, has two benefits: the same rule can be reused by several handlers,
+// and because every function takes plain values and returns plain values, they
+// are trivial to unit-test without spinning up a server or a database.
 package service
 
 import (
@@ -19,7 +22,11 @@ func LeaveDays(start, end time.Time) int32 {
 	return days
 }
 
-// RangesOverlap reports whether [aStart,aEnd] intersects [bStart,bEnd].
+// RangesOverlap reports whether the date range [aStart,aEnd] intersects
+// [bStart,bEnd]. The trick: two ranges overlap UNLESS one ends before the other
+// begins. So "not (A starts after B ends) and not (B starts after A ends)" is
+// the concise way to say "they touch". Used for leave scheduling conflicts and
+// marking calendar days as on-leave.
 func RangesOverlap(aStart, aEnd, bStart, bEnd time.Time) bool {
 	return !aStart.After(bEnd) && !bStart.After(aEnd)
 }

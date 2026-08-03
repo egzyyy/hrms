@@ -2,6 +2,8 @@ package dto
 
 import "hrms/backend/internal/db"
 
+// PayrollRow is one employee's computed pay for a period: Net = Base +
+// Allowances - Deductions.
 type PayrollRow struct {
 	EmployeeID string `json:"employeeId"`
 	Name       string `json:"name"`
@@ -11,6 +13,8 @@ type PayrollRow struct {
 	Net        int32  `json:"net"`
 }
 
+// PayrollDraft is the preview returned before payroll is committed. AlreadyRun
+// tells the UI whether this period was already processed.
 type PayrollDraft struct {
 	Period     string       `json:"period"`
 	Rows       []PayrollRow `json:"rows"`
@@ -18,6 +22,7 @@ type PayrollDraft struct {
 	AlreadyRun bool         `json:"alreadyRun"`
 }
 
+// PayrollRun is a committed payroll run (the summary record, not the payslips).
 type PayrollRun struct {
 	ID        string `json:"id"`
 	Period    string `json:"period"`
@@ -27,6 +32,7 @@ type PayrollRun struct {
 	Status    string `json:"status"`
 }
 
+// FromPayrollRun converts a DB payroll_run row into its API DTO.
 func FromPayrollRun(r db.PayrollRun) PayrollRun {
 	return PayrollRun{
 		ID: r.ID.String(), Period: r.Period, RunDate: r.RunDate.Format(DateFmt),
@@ -34,6 +40,8 @@ func FromPayrollRun(r db.PayrollRun) PayrollRun {
 	}
 }
 
+// MyPayslip is a single payslip as shown to the employee it belongs to, with
+// Gross (base + allowances) pre-computed.
 type MyPayslip struct {
 	ID         string `json:"id"`
 	Period     string `json:"period"`
